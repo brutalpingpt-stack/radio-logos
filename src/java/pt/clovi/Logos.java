@@ -31,7 +31,8 @@ public class Logos {
         {"~", "nove3cinco", "pt_nove3cinco"}, {"~", "935", "pt_nove3cinco"}, {"~", "amalia", "pt_amalia"},
         {"~", "noar", "pt_noar"}, {"=", "rqc", "pt_quintadoconde"}, {"~", "quintadoconde", "pt_quintadoconde"},
         {"~", "cascais", "pt_cascais"}, {"~", "1054", "pt_cascais"},
-        {"~", "afric", "pt_rdpafrica"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
+        {"~", "afric", "pt_rdpafrica"}, {"~", "cmradio", "pt_cmradio"}, {"~", "correio", "pt_cmradio"}, {"=", "cmr", "pt_cmradio"},
+        {"~", "sesimbra", "pt_sesimbra"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
 
         // Espanha
         {"~", "los40classic", "es_los40classic"}, {"~", "los40", "es_los40"}, {"~", "40principales", "es_los40"},
@@ -51,6 +52,10 @@ public class Logos {
     static final HashMap<String, String> URLS = new HashMap<>();
     static {
         URLS.put("pt_radiomaria", "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9e/68/e4/9e68e4a7-ad73-eb9b-0507-fe694496f796/Placeholder.mill/512x512bb.png");
+        // TuneIn station logos (large version)
+        URLS.put("pt_cmradio", "https://cdn-profiles.tunein.com/s335608/images/logog.jpg");
+        URLS.put("pt_sesimbra", "https://cdn-radiotime-logos.tunein.com/s107328g.png");
+        URLS.put("pt_radar", "https://cdn-profiles.tunein.com/s84192/images/logog.png");
         String fb = "https://graph.facebook.com/";
         String sz = "/picture?width=200&height=200";
         URLS.put("es_ser", fb + "cadenaser" + sz);
@@ -135,7 +140,7 @@ public class Logos {
             {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
             {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
             {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
-            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_radiomaria", "Rádio Maria"}};
+            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_radiomaria", "Rádio Maria"}};
         for (String[] e : f) FULL.put(e[0], e[1]);
     }
 
@@ -186,11 +191,46 @@ public class Logos {
                     url = search(q, n);
                     if (url != null) break;
                 }
+                if (url == null) for (String q : tries) {
+                    if (q.length() < 2) continue;
+                    url = tunein(q, n);
+                    if (url != null) break;
+                }
             } catch (Throwable ignored) { }
             if (url == null) { p.edit().putLong(key, System.currentTimeMillis()).apply(); return; }
             synchronized (Logos.class) { LOADING.add(key); }
             download(c, key, url);
         } }).start();
+        return null;
+    }
+
+    /** Logo from TuneIn's station search, only when the station name really contains the RDS name. */
+    static String tunein(String q, String want) throws Exception {
+        String u = "http://opml.radiotime.com/Search.ashx?render=json&types=station&query=" + java.net.URLEncoder.encode(q, "UTF-8");
+        HttpURLConnection con = (HttpURLConnection) new URL(u).openConnection();
+        con.setConnectTimeout(8000);
+        con.setReadTimeout(8000);
+        con.setRequestProperty("User-Agent", "RadioLogos/1.0");
+        InputStream in = con.getInputStream();
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        for (int r; (r = in.read(buf)) > 0; ) bo.write(buf, 0, r);
+        in.close();
+        con.disconnect();
+        org.json.JSONArray a = new org.json.JSONObject(bo.toString("UTF-8")).optJSONArray("body");
+        if (a == null) return null;
+        String wc = consonants(want);
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.getJSONObject(i);
+            if (!"station".equals(o.optString("item"))) continue;
+            String img = o.optString("image", "");
+            if (!img.startsWith("http")) continue;
+            String rn = norm(o.optString("text", ""));
+            if (rn.contains(want) || (wc.length() >= 4 && consonants(rn).contains(wc))) {
+                // bigger picture: ".../logoq.png" -> ".../logog.png", ".../s123q.png" -> ".../s123g.png"
+                return img.replace("/logoq.", "/logog.").replaceAll("q\\.(png|jpg)", "g.$1");
+            }
+        }
         return null;
     }
 
@@ -213,7 +253,7 @@ public class Logos {
         for (int i = 0; i < a.length(); i++) {
             org.json.JSONObject o = a.getJSONObject(i);
             String fav = o.optString("favicon", "");
-            if (!fav.startsWith("http")) continue;
+            if (!fav.startsWith("http") || fav.contains("ui-avatars") || fav.contains("fbcdn")) continue;
             String rn = norm(o.optString("name", ""));
             // the station name must really contain the RDS name (letters or consonants)
             if (rn.contains(want) || (wc.length() >= 4 && consonants(rn).contains(wc))) return fav;

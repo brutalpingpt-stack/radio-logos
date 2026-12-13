@@ -72,3 +72,8 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - Nomes RDS cortados reconhecidos com mais tolerância (ex.: OBSERVAD).
 - Estações sem logótipo incluído: a app procura o logótipo na base aberta Radio Browser (rádios de Portugal)
   na primeira vez que vê o nome, descarrega-o e guarda-o. Se não encontrar, volta a tentar 3 dias depois.
+
+## Passat v17 e Touran v9
+- CM Rádio (Correio da Manhã Rádio), Sesimbra FM e Radar com logótipo (TuneIn, descarregado no rádio).
+- Procura automática de logótipos: primeiro Radio Browser (sem imagens de substituição nem links do Facebook que expiram),
+  depois TuneIn. Só aceita o resultado se o nome da estação contiver o nome RDS.

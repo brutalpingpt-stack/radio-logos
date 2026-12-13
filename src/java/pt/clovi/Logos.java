@@ -32,7 +32,7 @@ public class Logos {
         {"~", "noar", "pt_noar"}, {"=", "rqc", "pt_quintadoconde"}, {"~", "quintadoconde", "pt_quintadoconde"},
         {"~", "cascais", "pt_cascais"}, {"~", "1054", "pt_cascais"},
         {"~", "afric", "pt_rdpafrica"}, {"~", "cmradio", "pt_cmradio"}, {"~", "correio", "pt_cmradio"}, {"=", "cmr", "pt_cmradio"},
-        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"=", "rds", "pt_rds"}, {"~", "popular", "pt_popular"}, {"^", "rdsradio", "pt_rds"}, {"=", "radiords", "pt_rds"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
+        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"=", "rds", "pt_rds"}, {"~", "popular", "pt_popular"}, {"~", "capsao", "pt_capsao"}, {"^", "rdsradio", "pt_rds"}, {"=", "radiords", "pt_rds"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
 
         // Espanha
         {"~", "los40classic", "es_los40classic"}, {"~", "los40", "es_los40"}, {"~", "40principales", "es_los40"},
@@ -57,6 +57,7 @@ public class Logos {
         URLS.put("pt_sesimbra", "https://cdn-radiotime-logos.tunein.com/s107328g.png");
         URLS.put("pt_rds", "https://rds.pt/wp-content/uploads/2026/02/logo-rds-white_2.png");
         URLS.put("pt_popular", "https://cdn.onlineradiobox.com/img/l/7/19607.v3.png");
+        URLS.put("pt_capsao", "https://cdn.tuningaradio.com/20260212/channel_i3Dy8lzT_19dc7d56ed50ead91bc769dbbf4ec455.png");
         URLS.put("pt_radar", "https://cdn-profiles.tunein.com/s84192/images/logog.png");
         String fb = "https://graph.facebook.com/";
         String sz = "/picture?width=200&height=200";
@@ -142,7 +143,7 @@ public class Logos {
             {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
             {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
             {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
-            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_rds", "RDS Rádio"}, {"pt_popular", "Popular FM"}, {"pt_radiomaria", "Rádio Maria"}};
+            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_rds", "RDS Rádio"}, {"pt_popular", "Popular FM"}, {"pt_capsao", "Capsão"}, {"pt_radiomaria", "Rádio Maria"}};
         for (String[] e : f) FULL.put(e[0], e[1]);
     }
 

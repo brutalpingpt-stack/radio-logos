@@ -445,20 +445,55 @@ public class MainActivity extends Activity {
     }
 
     /** Small frequency scale with a red marker. */
-    static class Dial extends View {
-        final Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG), num = new Paint(Paint.ANTI_ALIAS_FLAG), mark = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** Frequency scale with a red marker; tap or drag it to tune, like the original ruler. */
+    class Dial extends View {
+        final Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG), num = new Paint(Paint.ANTI_ALIAS_FLAG), mark = new Paint(Paint.ANTI_ALIAS_FLAG), tip = new Paint(Paint.ANTI_ALIAS_FLAG);
         int raw; boolean am;
+        int dragStep = -1;
         Dial(Context c) {
             super(c);
             tick.setColor(0xFF6B7280); tick.setStrokeWidth(2);
             num.setColor(0xFFB9BEC7); num.setTextAlign(Paint.Align.CENTER);
             mark.setColor(ACCENT); mark.setStrokeWidth(5);
+            tip.setColor(Color.WHITE); tip.setTextAlign(Paint.Align.CENTER);
         }
         void set(int r, boolean a) { if (r != raw || a != am) { raw = r; am = a; invalidate(); } }
+        float min() { int f = Radio.ok() ? Radio.stepFreq(0) : -1; return f > 0 ? f : (am ? 522 : 8750); }
+        float max() { int n = Radio.ok() ? Radio.steps() : 0; int f = n > 1 ? Radio.stepFreq(n - 1) : -1; return f > 0 ? f : (am ? 1620 : 10800); }
+        int stepAt(float x) {
+            int n = Radio.steps();
+            if (n < 2) return -1;
+            float t = Math.max(0, Math.min(1, (x - 10) / (getWidth() - 20f)));
+            return Math.round(t * (n - 1));
+        }
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            if (!Radio.ok()) return false;
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                case android.view.MotionEvent.ACTION_MOVE:
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    dragStep = stepAt(e.getX());
+                    invalidate();
+                    return true;
+                case android.view.MotionEvent.ACTION_UP:
+                    int st = stepAt(e.getX());
+                    dragStep = -1;
+                    if (st >= 0) { Radio.tuneStep(st); burst(); }
+                    invalidate();
+                    return true;
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    dragStep = -1;
+                    invalidate();
+                    return true;
+            }
+            return false;
+        }
         @Override protected void onDraw(Canvas c) {
             int w = getWidth(), hh = getHeight();
-            float min = am ? 522 : 8750, max = am ? 1620 : 10800;
+            float min = min(), max = max();
+            if (max <= min) max = min + 1;
             num.setTextSize(hh * 0.28f);
+            tip.setTextSize(hh * 0.34f);
             int n = 82;
             for (int i = 0; i <= n; i++) {
                 float x = 10 + (w - 20) * i / (float) n;
@@ -469,9 +504,15 @@ public class MainActivity extends Activity {
                     c.drawText(am ? String.valueOf((int) f) : String.format(java.util.Locale.ROOT, "%.1f", f / 100f), x, hh * 0.95f, num);
                 }
             }
-            if (raw > 0) {
-                float x = 10 + (w - 20) * Math.max(0, Math.min(1, (raw - min) / (max - min)));
+            int shown = raw;
+            if (dragStep >= 0) { int f = Radio.stepFreq(dragStep); if (f > 0) shown = f; }
+            if (shown > 0) {
+                float x = 10 + (w - 20) * Math.max(0, Math.min(1, (shown - min) / (max - min)));
                 c.drawLine(x, 0, x, hh * 0.65f, mark);
+                if (dragStep >= 0) {
+                    String t = am ? String.valueOf(shown) : String.format(java.util.Locale.ROOT, "%.1f", shown / 100f);
+                    c.drawText(t, Math.max(40, Math.min(w - 40, x)), hh * 0.95f, tip);
+                }
             }
         }
     }

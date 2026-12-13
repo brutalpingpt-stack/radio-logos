@@ -88,3 +88,8 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 ## Passat v20 e Touran v12
 - Popular FM (90.9) com logótipo e nome completo.
 - Procura automática de logótipos: 1.º Online Radio Box (só rádios de Portugal), 2.º Radio Browser, 3.º TuneIn (só se a estação for de Portugal). Evita logótipos de rádios com o mesmo nome no Brasil, Equador, etc.
+
+## Passat v21 e Touran v13
+- Capsão (106.4 FM) com logótipo, nome e frequência.
+- Touran: o toque na estação anterior/seguinte e o botão FREQ passam a sintonizar a frequência certa (o rádio sintoniza por passo, não por frequência).
+- Touran: a régua de sintonia no topo pode ser tocada ou arrastada para escolher a frequência.

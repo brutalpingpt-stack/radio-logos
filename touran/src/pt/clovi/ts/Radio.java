@@ -121,7 +121,31 @@ public class Radio {
         if (i == 0) return "SEM PTY";
         try { String s = Names.clean(r.Radio_GetPtyStr(i)); return s.length() > 0 ? s : String.valueOf(i); } catch (Throwable t) { return String.valueOf(i); }
     }
-    public static void tuneTo(int raw) { try { r.Radio_TuneFset(raw); } catch (Throwable ignored) { } }
+    /** Number of tuning steps of the band, and the frequency (x100 FM / kHz AM) of a step. */
+    public static int steps() { try { return r.GetRadio_T_Step(); } catch (Throwable t) { return 0; } }
+    public static int stepFreq(int i) { try { return r.StepToFreq(i); } catch (Throwable t) { return -1; } }
+    /** The radio tunes by step number (like dragging the original ruler). */
+    public static void tuneStep(int i) { try { r.Radio_TuneFset(i); } catch (Throwable ignored) { } }
+
+    /** Go to a frequency: find its step, then tune to that step. */
+    public static void tuneTo(int raw) {
+        int n = steps();
+        if (n < 2) return;
+        int f0 = stepFreq(0), f1 = stepFreq(1);
+        if (f0 < 0 || f1 <= f0) return;
+        int i = Math.round((raw - f0) / (float) (f1 - f0));
+        i = Math.max(0, Math.min(n - 1, i));
+        // correct for bands whose steps are not perfectly even
+        for (int k = 0; k < 3; k++) {
+            int f = stepFreq(i);
+            if (f == raw || f < 0) break;
+            int j = f < raw ? i + 1 : i - 1;
+            if (j < 0 || j >= n) break;
+            if (Math.abs(stepFreq(j) - raw) >= Math.abs(f - raw)) break;
+            i = j;
+        }
+        tuneStep(i);
+    }
     public static void off() { try { r.Evc_evol_workmode_set(0); } catch (Throwable ignored) { } }
 
     /** Best name for a frequency: typed by the user, else RDS. */

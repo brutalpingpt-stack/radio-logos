@@ -117,8 +117,36 @@ public class Logos {
             boolean ok = r[0].equals("=") ? n.equals(r[1]) : r[0].equals("^") ? n.startsWith(r[1]) : n.contains(r[1]);
             if (ok) return r[2];
         }
+        String c = consonants(n);
+        if (c.length() >= 4) {
+            for (String[] r : RULES) {
+                if (r[0].equals("=") || r[0].equals("^")) continue;
+                String rc = consonants(r[1]);
+                if (rc.length() >= 4 && c.contains(rc)) return r[2];
+            }
+        }
         return null;
     }
+
+    /** Full station name for a (possibly cut) RDS name, or the name itself. */
+    static final java.util.HashMap<String, String> FULL = new java.util.HashMap<>();
+    static {
+        String[][] f = {{"pt_superfm", "Super FM"}, {"pt_antena1", "Antena 1"}, {"pt_antena2", "Antena 2"}, {"pt_antena3", "Antena 3"},
+            {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
+            {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
+            {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
+            {"pt_amalia", "Amália"}, {"pt_radiomaria", "Rádio Maria"}};
+        for (String[] e : f) FULL.put(e[0], e[1]);
+    }
+
+    public static String display(String name) {
+        if (name == null) return null;
+        String k = keyFor(name);
+        String f = k == null ? null : FULL.get(k);
+        return f != null ? f : name;
+    }
+
+    static String consonants(String n) { return n.replaceAll("[aeiouy]", ""); }
 
     /** Logo for a station name, or null. May start a download and refresh the screen later. */
     public static Bitmap forName(String name) {

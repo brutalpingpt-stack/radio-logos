@@ -12,8 +12,8 @@ packageInfo:
   forcedPackageId: 127
   renameManifestPackage: null
 versionInfo:
-  versionCode: 4
-  versionName: TS-4
+  versionCode: 5
+  versionName: TS-5
 resourcesAreCompressed: false
 sharedLibrary: false
 sparseResources: false

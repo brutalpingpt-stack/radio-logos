@@ -54,3 +54,7 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 
 ## Rádio Logos TS v4
 - Reconhece nomes RDS encurtados sem vogais (COMRCIAL, OBSRVDOR...) e mostra o logótipo.
+
+## Rádio Logos v13 (rádio 1) e TS v5 (rádio 8227L)
+- O RDS só manda 8 letras (COMRCIAL, OBSRVDOR): as estações conhecidas aparecem com o nome completo e o logótipo.
+- Lista de frequências da zona de Lisboa/Setúbal: quando a estação não manda nome RDS, o nome vem da frequência.

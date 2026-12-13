@@ -128,7 +128,9 @@ public class Radio {
     public static String nameFor(String freq, String rds) {
         String m = Names.manual(freq);
         if (m != null) return m;
-        if (rds != null) return rds;
-        return Names.learned(freq);
+        if (rds != null) return Logos.display(rds);
+        String l = Names.learned(freq);
+        if (l != null) return Logos.display(l);
+        return Stations.name(freq);   // no RDS name: use the frequency list
     }
 }

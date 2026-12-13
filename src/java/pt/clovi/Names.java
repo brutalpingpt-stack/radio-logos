@@ -58,7 +58,12 @@ public class Names {
     public static String get(String key) {
         try {
             SharedPreferences p = prefs();
-            return p == null ? null : p.getString("b_" + key, null);
+            if (p == null) return null;
+            String n = p.getString("b_" + key, null);
+            // RDS names are 8 letters at most; show the full name of known stations
+            if (n != null && !p.getBoolean("L_" + key, false)) n = Logos.display(n);
+            if (n == null || n.length() == 0) n = Stations.name(key);   // no RDS name: use the frequency list
+            return n;
         } catch (Throwable t) { return null; }
     }
 

@@ -31,6 +31,7 @@ public class Vw {
     static final int GREY = 0xFFB9BEC7;
 
     static WeakReference<View> sRoot = new WeakReference<>(null);
+    static NbView sNbPrev, sNbNext;
     static TextView sFreq, sName, sBand;
     static ImageView sNowLogo;
     static final View[] sCards = new View[6];
@@ -94,7 +95,8 @@ public class Vw {
             header.setGravity(Gravity.CENTER_VERTICAL);
             final View prev = find(root, "btn_prev", Ui.ID_PREV);
             final View next = find(root, "btn_next", 0x7f070009);
-            header.addView(arrow(c, "‹", prev), new LinearLayout.LayoutParams(dp(c, 90), ViewGroup.LayoutParams.MATCH_PARENT));
+            sNbPrev = nb(c, false, prev);
+            header.addView(sNbPrev, new LinearLayout.LayoutParams(dp(c, 110), ViewGroup.LayoutParams.MATCH_PARENT));
             LinearLayout mid = new LinearLayout(c);
             mid.setOrientation(LinearLayout.VERTICAL);
             mid.setGravity(Gravity.CENTER);
@@ -121,7 +123,8 @@ public class Vw {
             centre.addView(sNowLogo, lpl);
             centre.addView(mid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
             header.addView(centre, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-            header.addView(arrow(c, "›", next), new LinearLayout.LayoutParams(dp(c, 90), ViewGroup.LayoutParams.MATCH_PARENT));
+            sNbNext = nb(c, true, next);
+            header.addView(sNbNext, new LinearLayout.LayoutParams(dp(c, 110), ViewGroup.LayoutParams.MATCH_PARENT));
             main.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.1f));
 
             // Preset tiles
@@ -151,6 +154,23 @@ public class Vw {
         t.setSingleLine(true);
         t.setIncludeFontPadding(false);
         return t;
+    }
+
+    static NbView nb(Context c, boolean up, final View target) {
+        return new NbView(c, up,
+            new Runnable() { public void run() { Ui.touched(); if (target != null) target.performClick(); } },
+            new NbView.Tuner() { public void tune(int raw) {
+                Ui.touched();
+                try {
+                    Class<?> k = Class.forName("android.car.app.radio.manager.RadioManager");
+                    Object rm = k.getMethod("getInstance").invoke(null);
+                    k.getMethod("setRadioFreq", int.class).invoke(rm, raw);
+                } catch (Throwable t) { if (target != null) target.performClick(); }
+            } });
+    }
+
+    static int raw(String f) {
+        try { return f == null || !f.contains(".") ? -1 : (int) Math.round(Double.parseDouble(f) * 100); } catch (Throwable t) { return -1; }
     }
 
     static View arrow(Context c, String s, final View target) {
@@ -298,6 +318,16 @@ public class Vw {
                 sLines[i].setBackgroundColor(sel ? ACCENT : 0x00000000);
                 sCards[i].setScaleX(sel ? 1.06f : 1f);
                 sCards[i].setScaleY(sel ? 1.06f : 1f);
+            }
+            // previous / next known station on each side of the frequency
+            if (sNbPrev != null) {
+                java.util.TreeMap<Integer, String> known = null;
+                if (fm) {
+                    known = new java.util.TreeMap<>(Stations.BY_FREQ);
+                    known.putAll(Names.known());
+                }
+                sNbPrev.update(fm ? raw(cur) : -1, known);
+                sNbNext.update(fm ? raw(cur) : -1, known);
             }
         } catch (Throwable ignored) { }
     }

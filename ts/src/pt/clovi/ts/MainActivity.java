@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     TextView tvFreq, tvName, tvBand, stBtn, stInd, afChip, taChip, ptyChip, autoChip;
     ImageView nowLogo;
     Dial dial;
+    NbView nbPrev, nbNext;
     final View[] cards = new View[6];
     final ImageView[] logos = new ImageView[6];
     final TextView[] cardText = new TextView[6], labels = new TextView[6];
@@ -132,7 +133,8 @@ public class MainActivity extends Activity {
         // header
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(arrow("‹", false), new LinearLayout.LayoutParams(dp(80), -1));
+        nbPrev = nb(false);
+        header.addView(nbPrev, new LinearLayout.LayoutParams(dp(110), -1));
         LinearLayout centre = new LinearLayout(this);
         centre.setGravity(Gravity.CENTER);
         nowLogo = new ImageView(this);
@@ -156,7 +158,8 @@ public class MainActivity extends Activity {
             public boolean onLongClick(View v) { editName(); return true; }
         });
         header.addView(centre, new LinearLayout.LayoutParams(0, -1, 1f));
-        header.addView(arrow("›", true), new LinearLayout.LayoutParams(dp(80), -1));
+        nbNext = nb(true);
+        header.addView(nbNext, new LinearLayout.LayoutParams(dp(110), -1));
         root.addView(header, new LinearLayout.LayoutParams(-1, 0, 1.15f));
 
         // presets
@@ -280,6 +283,26 @@ public class MainActivity extends Activity {
             .show();
     }
 
+    NbView nb(final boolean up) {
+        return new NbView(this, up,
+            new Runnable() { public void run() { Radio.seek(up); burst(); } },
+            new NbView.Tuner() { public void tune(int raw) { Radio.tuneTo(raw); burst(); } });
+    }
+
+    void updateNeighbours(int cur, boolean am, String[] pf, String[] pn) {
+        java.util.TreeMap<Integer, String> known = null;
+        if (!am) {
+            known = new java.util.TreeMap<>(Stations.BY_FREQ);
+            known.putAll(Names.known());
+            for (int i = 0; i < 6; i++) {
+                if (pf[i] == null || pn[i] == null) continue;
+                try { known.put((int) Math.round(Double.parseDouble(pf[i]) * 100), pn[i]); } catch (Throwable ignored) { }
+            }
+        }
+        nbPrev.update(am ? -1 : cur, known);
+        nbNext.update(am ? -1 : cur, known);
+    }
+
     View arrow(String s, final boolean up) {
         TextView t = text(60, Color.WHITE);
         t.setText(s);
@@ -361,6 +384,7 @@ public class MainActivity extends Activity {
         nowLogo.setVisibility(now != null ? View.VISIBLE : View.GONE);
         if (now != null) nowLogo.setImageBitmap(now);
         dial.set(Radio.disp(1), am);
+        updateNeighbours(Radio.disp(1), am, pf, pn);
         RadioWidget.save(this, cur, name);
 
         for (int i = 0; i < 6; i++) {

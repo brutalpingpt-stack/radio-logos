@@ -53,4 +53,22 @@ public class Names {
         SharedPreferences p = prefs();
         return p == null ? null : p.getString("r_" + key(freq), null);
     }
+
+    /** Every frequency (x100) with a name typed or seen on RDS. */
+    public static java.util.TreeMap<Integer, String> known() {
+        java.util.TreeMap<Integer, String> m = new java.util.TreeMap<>();
+        SharedPreferences p = prefs();
+        if (p == null) return m;
+        try {
+            for (java.util.Map.Entry<String, ?> e : p.getAll().entrySet()) {
+                String k = e.getKey();
+                if (!(k.startsWith("r_") || k.startsWith("m_")) || !(e.getValue() instanceof String)) continue;
+                int f = Integer.parseInt(k.substring(2));
+                if (f < 2000) f *= 10;
+                String n = (String) e.getValue();
+                if (k.startsWith("m_") || !m.containsKey(f)) m.put(f, k.startsWith("m_") ? n : Logos.display(n));
+            }
+        } catch (Throwable ignored) { }
+        return m;
+    }
 }

@@ -110,4 +110,23 @@ public class Names {
             Vw.refresh();
         } catch (Throwable ignored) { }
     }
+
+    /** Every frequency (x100) with a name typed or seen on RDS. */
+    public static java.util.TreeMap<Integer, String> known() {
+        java.util.TreeMap<Integer, String> m = new java.util.TreeMap<>();
+        try {
+            SharedPreferences p = prefs();
+            if (p == null) return m;
+            for (java.util.Map.Entry<String, ?> e : p.getAll().entrySet()) {
+                String k = e.getKey();
+                if (!k.startsWith("b_") || !(e.getValue() instanceof String)) continue;
+                String key = k.substring(2);
+                int f = Integer.parseInt(key);
+                if (f < 2000) f *= 10;
+                String n = get(key);
+                if (n != null && n.length() > 0) m.put(f, n);
+            }
+        } catch (Throwable ignored) { }
+        return m;
+    }
 }

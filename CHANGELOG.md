@@ -2,7 +2,7 @@
 
 Todas as versões foram feitas e testadas no carro a 13/12/2026.
 
-## Rádio Logos (`pt.clovi.radiologos`)
+## Passat — Rádio Logos (`pt.clovi.radiologos`)
 
 App nova, instalada ao lado da Rádio+ e da rádio original. Só a v12 tem APK guardado em `releases/`; o código em `app/` e `src/` corresponde à v12.
 
@@ -21,7 +21,7 @@ App nova, instalada ao lado da Rádio+ e da rádio original. Só a v12 tem APK g
 | v11 | Abrir ao ligar o carro mais fiável: pede "Sobrepor a outras aplicações", tenta durante 1 minuto e volta à frente se a original aparecer. |
 | v12 | Logótipo da estação a tocar ao lado da frequência, mesmo sem estar gravada. |
 
-## Rádio+ (`pt.clovi.radio`)
+## Passat — Rádio+ (`pt.clovi.radio`)
 
 Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de todas as versões em `releases/radio-plus/`; o código em `radio-plus/app/` corresponde à v7.
 
@@ -35,7 +35,7 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 | v6 | Edição do nome com toque longo no botão RDS (a frequência grande não recebia o toque). |
 | v7 | Abre a original por instantes para ligar o som e volta sozinha. Primeira versão totalmente funcional. |
 
-## Rádio Logos TS v1 (rádio 8227L)
+## Touran v1 (`pt.clovi.radiologos.ts`)
 - Nova app independente (`pt.clovi.radiologos.ts`) para o segundo rádio, sem mexer na app de sistema.
 - Lê os nomes RDS gravados nas memórias e o nome da estação a tocar.
 - Toque num quadrado = memória; toque longo = gravar a estação atual nessa memória.
@@ -43,23 +43,23 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - BAND, FM/AM, PROCURAR (auto-memorizar) e NOME (dar nome à frequência atual).
 - Widget com logótipo, frequência e setas.
 
-## Rádio Logos TS v2 (rádio 8227L)
+## Touran v2
 - Abre sozinha ao ligar o carro quando a fonte é o rádio (botão "ABRIR AO LIGAR" para desligar).
 - Botões da app original: VOL, ST/MONO, FM, AM, BAND, FREQ (escrever a frequência), AUTO, EQ e desligar.
 - Opções RDS em cima: AF, TA e PTY, com indicador de estéreo.
 
-## Rádio Logos TS v3
+## Touran v3
 - O ecrã acompanha logo a mudança de estação (setas, memórias, FREQ), sem ter de sair e entrar.
 - Não usa o nome RDS da estação anterior logo a seguir a mudar de frequência.
 
-## Rádio Logos TS v4
+## Touran v4
 - Reconhece nomes RDS encurtados sem vogais (COMRCIAL, OBSRVDOR...) e mostra o logótipo.
 
-## Rádio Logos v13 (rádio 1) e TS v5 (rádio 8227L)
+## Passat v13 e Touran v5
 - O RDS só manda 8 letras (COMRCIAL, OBSRVDOR): as estações conhecidas aparecem com o nome completo e o logótipo.
 - Lista de frequências da zona de Lisboa/Setúbal: quando a estação não manda nome RDS, o nome vem da frequência.
 
-## Rádio Logos v14 (rádio 1) e TS v6 (rádio 8227L)
+## Passat v14 e Touran v6
 - Estilo VW: em vez das setas aparece o logótipo (ou nome) da estação anterior e da seguinte.
   Toque = vai para essa estação; toque longo = procura como antes.
 - As estações vizinhas vêm da lista de Lisboa/Setúbal, dos nomes RDS já vistos e dos nomes escritos à mão.

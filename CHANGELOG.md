@@ -77,3 +77,6 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - CM Rádio (Correio da Manhã Rádio), Sesimbra FM e Radar com logótipo (TuneIn, descarregado no rádio).
 - Procura automática de logótipos: primeiro Radio Browser (sem imagens de substituição nem links do Facebook que expiram),
   depois TuneIn. Só aceita o resultado se o nome da estação contiver o nome RDS.
+
+## Passat v18 e Touran v10
+- Rádio Lezíria (89.1 FM) com logótipo, nome completo e na lista de frequências.

@@ -32,7 +32,7 @@ public class Logos {
         {"~", "noar", "pt_noar"}, {"=", "rqc", "pt_quintadoconde"}, {"~", "quintadoconde", "pt_quintadoconde"},
         {"~", "cascais", "pt_cascais"}, {"~", "1054", "pt_cascais"},
         {"~", "afric", "pt_rdpafrica"}, {"~", "cmradio", "pt_cmradio"}, {"~", "correio", "pt_cmradio"}, {"=", "cmr", "pt_cmradio"},
-        {"~", "sesimbra", "pt_sesimbra"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
+        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
 
         // Espanha
         {"~", "los40classic", "es_los40classic"}, {"~", "los40", "es_los40"}, {"~", "40principales", "es_los40"},
@@ -143,7 +143,7 @@ public class Logos {
             {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
             {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
             {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
-            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_radiomaria", "Rádio Maria"}};
+            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_radiomaria", "Rádio Maria"}};
         for (String[] e : f) FULL.put(e[0], e[1]);
     }
 

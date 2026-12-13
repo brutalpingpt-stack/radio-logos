@@ -32,7 +32,7 @@ public class Logos {
         {"~", "noar", "pt_noar"}, {"=", "rqc", "pt_quintadoconde"}, {"~", "quintadoconde", "pt_quintadoconde"},
         {"~", "cascais", "pt_cascais"}, {"~", "1054", "pt_cascais"},
         {"~", "afric", "pt_rdpafrica"}, {"~", "cmradio", "pt_cmradio"}, {"~", "correio", "pt_cmradio"}, {"=", "cmr", "pt_cmradio"},
-        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"=", "rds", "pt_rds"}, {"^", "rdsradio", "pt_rds"}, {"=", "radiords", "pt_rds"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
+        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"=", "rds", "pt_rds"}, {"~", "popular", "pt_popular"}, {"^", "rdsradio", "pt_rds"}, {"=", "radiords", "pt_rds"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
 
         // Espanha
         {"~", "los40classic", "es_los40classic"}, {"~", "los40", "es_los40"}, {"~", "40principales", "es_los40"},
@@ -56,6 +56,7 @@ public class Logos {
         URLS.put("pt_cmradio", "https://cdn-profiles.tunein.com/s335608/images/logog.jpg");
         URLS.put("pt_sesimbra", "https://cdn-radiotime-logos.tunein.com/s107328g.png");
         URLS.put("pt_rds", "https://rds.pt/wp-content/uploads/2026/02/logo-rds-white_2.png");
+        URLS.put("pt_popular", "https://cdn.onlineradiobox.com/img/l/7/19607.v3.png");
         URLS.put("pt_radar", "https://cdn-profiles.tunein.com/s84192/images/logog.png");
         String fb = "https://graph.facebook.com/";
         String sz = "/picture?width=200&height=200";
@@ -141,7 +142,7 @@ public class Logos {
             {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
             {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
             {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
-            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_rds", "RDS Rádio"}, {"pt_radiomaria", "Rádio Maria"}};
+            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_rds", "RDS Rádio"}, {"pt_popular", "Popular FM"}, {"pt_radiomaria", "Rádio Maria"}};
         for (String[] e : f) FULL.put(e[0], e[1]);
     }
 
@@ -189,6 +190,11 @@ public class Logos {
                 String[] tries = {name.trim(), core, "Radio " + name.trim()};
                 for (String q : tries) {
                     if (q.length() < 2) continue;
+                    url = orb(q, n);
+                    if (url != null) break;
+                }
+                if (url == null) for (String q : tries) {
+                    if (q.length() < 2) continue;
                     url = search(q, n);
                     if (url != null) break;
                 }
@@ -216,6 +222,41 @@ public class Logos {
         return wc.length() >= 4 && fc.equals(wc);
     }
 
+    static String fetchText(String u) throws Exception {
+        HttpURLConnection con = (HttpURLConnection) new URL(u).openConnection();
+        con.setConnectTimeout(8000);
+        con.setReadTimeout(8000);
+        con.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) RadioLogos/1.0");
+        InputStream in = con.getInputStream();
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        for (int r; (r = in.read(buf)) > 0; ) bo.write(buf, 0, r);
+        in.close();
+        con.disconnect();
+        return bo.toString("UTF-8");
+    }
+
+    /** Logo from Online Radio Box, searching only Portuguese stations. */
+    static String orb(String q, String want) throws Exception {
+        String html = fetchText("https://onlineradiobox.com/search?c=pt&q=" + java.net.URLEncoder.encode(q, "UTF-8"));
+        java.util.regex.Matcher m = java.util.regex.Pattern
+            .compile("<img[^>]*src=\"(//cdn\\.onlineradiobox\\.com/img/(?:l|logo)/[^\"]+)\"[^>]*alt=\"([^\"]*)\"").matcher(html);
+        while (m.find()) {
+            String name = android.text.Html.fromHtml(m.group(2)).toString();
+            if (same(norm(name), want)) return "https:" + m.group(1);
+        }
+        return null;
+    }
+
+    /** True when TuneIn says the station is in Portugal. */
+    static boolean inPortugal(String id) {
+        if (id.length() == 0) return false;
+        try {
+            String t = fetchText("http://opml.radiotime.com/Describe.ashx?render=json&id=" + id);
+            return t.contains("Portugal");
+        } catch (Throwable e) { return false; }
+    }
+
     /** Logo from TuneIn's station search, only when the station name really contains the RDS name. */
     static String tunein(String q, String want) throws Exception {
         String u = "http://opml.radiotime.com/Search.ashx?render=json&types=station&query=" + java.net.URLEncoder.encode(q, "UTF-8");
@@ -238,7 +279,7 @@ public class Logos {
             String img = o.optString("image", "");
             if (!img.startsWith("http")) continue;
             String rn = norm(o.optString("text", ""));
-            if (same(rn, want)) {
+            if (same(rn, want) && inPortugal(o.optString("guide_id", ""))) {
                 // bigger picture: ".../logoq.png" -> ".../logog.png", ".../s123q.png" -> ".../s123g.png"
                 return img.replace("/logoq.", "/logog.").replaceAll("q\\.(png|jpg)", "g.$1");
             }

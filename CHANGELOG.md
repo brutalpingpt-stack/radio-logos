@@ -84,3 +84,7 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 ## Passat v19 e Touran v11
 - RDS Rádio (87.6 FM) com logótipo (site oficial, descarregado no rádio) e nome completo.
 - Procura automática mais rigorosa: o nome encontrado tem de ser a mesma estação (ex.: "RDS" já não apanha "RDS Relax").
+
+## Passat v20 e Touran v12
+- Popular FM (90.9) com logótipo e nome completo.
+- Procura automática de logótipos: 1.º Online Radio Box (só rádios de Portugal), 2.º Radio Browser, 3.º TuneIn (só se a estação for de Portugal). Evita logótipos de rádios com o mesmo nome no Brasil, Equador, etc.

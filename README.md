@@ -8,8 +8,8 @@
 
 | Plataforma do rádio | Última versão | Testado em |
 |---|---|---|
-| **Rockchip PX5 / RK3368** com a app de rádio `android.car.app.radio` (KaiGeLe) | [`Radio_Logos_Passat_v19.apk`](releases/passat/Radio_Logos_Passat_v19.apk) | VW Passat |
-| **MTK 8227L** com a plataforma `com.ts.MainUI` (rádio TS) | [`Radio_Logos_Touran_v11.apk`](releases/touran/Radio_Logos_Touran_v11.apk) | VW Touran |
+| **Rockchip PX5 / RK3368** com a app de rádio `android.car.app.radio` (KaiGeLe) | [`Radio_Logos_Passat_v20.apk`](releases/passat/Radio_Logos_Passat_v20.apk) | VW Passat |
+| **MTK 8227L** com a plataforma `com.ts.MainUI` (rádio TS) | [`Radio_Logos_Touran_v12.apk`](releases/touran/Radio_Logos_Touran_v12.apk) | VW Touran |
 
 Todas as versões anteriores estão em [`releases/`](releases/) e o que mudou em cada uma está no [histórico de versões](CHANGELOG.md).
 
@@ -39,8 +39,8 @@ Outros rádios (PX6, PX30, UIS7862/"FYT", T3L, etc.) **não são compatíveis**:
 - **Lista de frequências de Lisboa/Setúbal**: quando a estação não manda nome RDS, o nome vem da frequência.
 - **Logótipos**:
   - Portugal incluídos na app (Antena 1/2/3, RFM, Comercial, M80, Cidade, Renascença, Mega Hits, TSF, Smooth, Observador, Oxigénio, Batida, Nove3Cinco, Amália, NoAr, Rádio Quinta do Conde, Cascais, RDP África, Rádio Lezíria, Super FM…);
-  - CM Rádio, RDS Rádio, Sesimbra FM, Radar, Rádio Maria e rádios de Espanha (SER, COPE, Onda Cero, RNE, Los 40, Cadena 100, Europa FM, Rock FM, Kiss FM…) descarregados uma vez;
-  - qualquer outra estação: a app procura o logótipo sozinha (Radio Browser e TuneIn) quando a vê pela primeira vez;
+  - CM Rádio, RDS Rádio, Popular FM, Sesimbra FM, Radar, Rádio Maria e rádios de Espanha (SER, COPE, Onda Cero, RNE, Los 40, Cadena 100, Europa FM, Rock FM, Kiss FM…) descarregados uma vez;
+  - qualquer outra estação: a app procura o logótipo sozinha na internet (Online Radio Box, Radio Browser e TuneIn, só rádios de Portugal) quando a vê pela primeira vez;
   - logótipos próprios: pôr uma imagem na pasta **`RadioLogos`** da memória do rádio com o nome da estação (ex.: `Rádio Lezíria.png`).
 - **Nomes à mão**: toque longo na frequência para dar ou mudar o nome.
 - **Abre sozinha ao ligar o carro** quando a última fonte era o rádio.
@@ -89,7 +89,7 @@ A versão Touran constrói-se como está descrito em [`touran/README.md`](touran
 - Logótipos de Portugal: projeto [LITUATUI/M3UPT](https://github.com/LITUATUI/M3UPT); Rádio Lezíria: logótipo oficial da rádio.
 - CM Rádio, Sesimbra FM, Radar: imagens das estações no TuneIn.
 - Espanha: imagens de perfil oficiais de cada rádio; Rádio Maria: ícone da app oficial.
-- Procura automática: [Radio Browser](https://www.radio-browser.info) e TuneIn.
+- Procura automática: Online Radio Box, [Radio Browser](https://www.radio-browser.info) e TuneIn; Popular FM: Online Radio Box; RDS Rádio: site oficial.
 - Frequências de Lisboa/Setúbal: sites das rádios, Wikipedia e Streema.
 
 Os logótipos pertencem às respetivas rádios e são usados apenas para identificar a estação no ecrã.

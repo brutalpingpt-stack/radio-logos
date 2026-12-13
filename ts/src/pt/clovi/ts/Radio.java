@@ -1,0 +1,104 @@
+package pt.clovi.ts;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.Parcel;
+import com.ts.main.common.ITsRadioCommon;
+
+/**
+ * Talks to the radio of the head unit through the service that the
+ * manufacturer's own app (com.ts.MainUI) offers to its launcher and widgets.
+ */
+public class Radio {
+    public static ITsRadioCommon r;
+    static boolean sBinding;
+    public static Runnable sOnConnected;
+
+    public static void connect(Context c) {
+        if (r != null || sBinding) return;
+        sBinding = true;
+        try {
+            Intent i = new Intent("android.intent.action.MAIN_UI");
+            i.setPackage("com.ts.MainUI");
+            c.getApplicationContext().bindService(i, new ServiceConnection() {
+                public void onServiceConnected(ComponentName n, IBinder b) {
+                    sBinding = false;
+                    try {
+                        Parcel d = Parcel.obtain(), rep = Parcel.obtain();
+                        d.writeInterfaceToken("com.ts.main.common.ITsCommon");
+                        d.writeString("Radio");
+                        b.transact(55, d, rep, 0);
+                        rep.readException();
+                        IBinder radio = rep.readStrongBinder();
+                        d.recycle();
+                        rep.recycle();
+                        r = ITsRadioCommon.Stub.asInterface(radio);
+                    } catch (Throwable t) { r = null; }
+                    if (sOnConnected != null) sOnConnected.run();
+                }
+                public void onServiceDisconnected(ComponentName n) { r = null; }
+            }, Context.BIND_AUTO_CREATE);
+        } catch (Throwable t) { sBinding = false; }
+    }
+
+    public static boolean ok() { return r != null; }
+
+    public static int disp(int i) { try { return r.Radio_GetDisp(i); } catch (Throwable t) { return -1; } }
+
+    public static int band() { return disp(2); }            // 0-2 FM1-3, 3 = FM4/OIRT, >=4 AM
+    public static boolean isAm() { return band() >= 4; }
+    public static int mem() { return disp(3); }             // selected preset 1-6, 0 none
+
+    public static String freqText(int raw) {
+        if (raw <= 0) return null;
+        if (isAm()) return String.valueOf(raw);
+        return String.format(java.util.Locale.ROOT, "%d.%02d", raw / 100, raw % 100);
+    }
+
+    public static String freq() { return freqText(disp(1)); }
+
+    public static String presetFreq(int i) { return freqText(disp(6 + i)); }   // i = 0..5
+
+    /** RDS name stored with preset i (0..5), or null. */
+    public static String presetName(int i) {
+        if (isAm()) return null;
+        try {
+            String s = r.Radio_GetMemPsName(i + 1);
+            if (s != null && s.length() > 1 && s.charAt(0) == 1) {
+                String n = Names.clean(s.substring(1, Math.min(9, s.length())));
+                return n.length() > 0 ? n : null;
+            }
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    public static String ps() {
+        try {
+            String s = Names.clean(r.Radio_GetPsName());
+            return s.length() > 0 ? s : null;
+        } catch (Throwable t) { return null; }
+    }
+
+    public static boolean changed() { try { return r.Radio_GetDispUpdate() != 0; } catch (Throwable t) { return true; } }
+
+    public static void radioSound() { try { r.Evc_evol_workmode_set(1); } catch (Throwable ignored) { } }
+    public static void preset(int i) { try { r.Radio_TuneMset(i + 1); } catch (Throwable ignored) { } }
+    public static void save(int i) { try { r.Radio_TuneMsave(i + 1); } catch (Throwable ignored) { } }
+    public static void seek(boolean up) { try { r.Radio_TuneSearch(up ? 1 : 0); } catch (Throwable ignored) { } }
+    public static void step(boolean up) { try { r.Radio_TuneStep(up ? 1 : 0); } catch (Throwable ignored) { } }
+    public static void nextBand() { try { r.Radio_TuneBand(); } catch (Throwable ignored) { } }
+    public static void scan() { try { r.Radio_TuneAms(); } catch (Throwable ignored) { } }
+    public static void fm() { try { r.Radio_TuneBandFm(); } catch (Throwable ignored) { } }
+    public static void am() { try { r.Radio_TuneBandAm(); } catch (Throwable ignored) { } }
+
+    /** Best name for a frequency: typed by the user, else RDS. */
+    public static String nameFor(String freq, String rds) {
+        String m = Names.manual(freq);
+        if (m != null) return m;
+        if (rds != null) return rds;
+        return Names.learned(freq);
+    }
+}

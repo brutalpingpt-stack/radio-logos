@@ -34,3 +34,11 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 | v5 | Base da v1 + nomes completos + edição; sem truques de som. |
 | v6 | Edição do nome com toque longo no botão RDS (a frequência grande não recebia o toque). |
 | v7 | Abre a original por instantes para ligar o som e volta sozinha. Primeira versão totalmente funcional. |
+
+## Rádio Logos TS v1 (rádio 8227L)
+- Nova app independente (`pt.clovi.radiologos.ts`) para o segundo rádio, sem mexer na app de sistema.
+- Lê os nomes RDS gravados nas memórias e o nome da estação a tocar.
+- Toque num quadrado = memória; toque longo = gravar a estação atual nessa memória.
+- ‹ › procuram estação; toque longo nas setas = passo a passo.
+- BAND, FM/AM, PROCURAR (auto-memorizar) e NOME (dar nome à frequência atual).
+- Widget com logótipo, frequência e setas.

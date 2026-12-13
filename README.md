@@ -1,10 +1,17 @@
 # Rádio Logos
 
-App de rádio FM para o auto-rádio Android do carro, com os logótipos das estações e um ecrã ao estilo dos Volkswagen recentes.
+App de rádio FM para os auto-rádios Android dos carros, com os logótipos das estações e um ecrã ao estilo dos Volkswagen recentes.
+
+Há duas versões, uma por carro:
+
+| Carro | Rádio | Pasta | APKs |
+|---|---|---|---|
+| **Passat** | Rockchip PX5, app original KaiGeLe | `app/` + `src/java/` | `releases/passat/` |
+| **Touran** | MTK 8227L, plataforma `com.ts.MainUI` | `touran/` | `releases/touran/` |
 
 > ⚠️ **Repositório privado.** A pasta `app/` contém a app de rádio original do fabricante (KaiGeLe) descompilada e alterada, e a pasta `logos/` tem logótipos que pertencem às respetivas rádios. Não é para tornar público.
 
-## O rádio
+## Passat — o rádio
 
 | | |
 |---|---|

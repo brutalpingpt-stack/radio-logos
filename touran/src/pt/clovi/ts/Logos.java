@@ -31,7 +31,7 @@ public class Logos {
         {"~", "nove3cinco", "pt_nove3cinco"}, {"~", "935", "pt_nove3cinco"}, {"~", "amalia", "pt_amalia"},
         {"~", "noar", "pt_noar"}, {"=", "rqc", "pt_quintadoconde"}, {"~", "quintadoconde", "pt_quintadoconde"},
         {"~", "cascais", "pt_cascais"}, {"~", "1054", "pt_cascais"},
-        {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
+        {"~", "afric", "pt_rdpafrica"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
 
         // Espanha
         {"~", "los40classic", "es_los40classic"}, {"~", "los40", "es_los40"}, {"~", "40principales", "es_los40"},
@@ -125,7 +125,7 @@ public class Logos {
             for (String[] r : RULES) {
                 if (r[0].equals("=") || r[0].equals("^")) continue;
                 String rc = consonants(r[1]);
-                if (rc.length() >= 4 && c.contains(rc)) return r[2];
+                if (rc.length() >= 4 && (c.contains(rc) || (c.length() >= 5 && rc.startsWith(c)))) return r[2];
             }
         }
         return null;
@@ -138,7 +138,7 @@ public class Logos {
             {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
             {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
             {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
-            {"pt_amalia", "Amália"}, {"pt_radiomaria", "Rádio Maria"}};
+            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_radiomaria", "Rádio Maria"}};
         for (String[] e : f) FULL.put(e[0], e[1]);
     }
 
@@ -156,7 +156,72 @@ public class Logos {
         Bitmap u = user(name);
         if (u != null) return u;
         String key = keyFor(name);
-        return key == null ? null : get(key);
+        if (key != null) return get(key);
+        return online(name);
+    }
+
+    // ---- Stations without a built-in logo: look the name up once in Radio Browser (open database) ----
+    static final java.util.HashSet<String> ASKED = new java.util.HashSet<>();
+
+    static synchronized Bitmap online(final String name) {
+        final String n = norm(name);
+        if (n.length() < 3 || n.matches("[0-9]+")) return null;
+        final String key = "rb_" + n;
+        if (CACHE.containsKey(key)) return CACHE.get(key);
+        final Context c = Names.app();
+        if (c == null) return null;
+        File f = new File(new File(c.getFilesDir(), "logos"), key + ".png");
+        if (f.exists()) {
+            Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath());
+            if (b != null) { CACHE.put(key, b); return b; }
+        }
+        if (ASKED.contains(key) || LOADING.contains(key)) return null;
+        final android.content.SharedPreferences p = c.getSharedPreferences("clovi_rb", 0);
+        if (System.currentTimeMillis() - p.getLong(key, 0) < 3L * 24 * 3600 * 1000) { ASKED.add(key); return null; }
+        ASKED.add(key);
+        new Thread(new Runnable() { public void run() {
+            String url = null;
+            try {
+                String core = name.replaceAll("(?i)\\b(r[aá]dio|fm)\\b", " ").trim().replaceAll("\\s+", " ");
+                String[] tries = {name.trim(), core, "Radio " + name.trim()};
+                for (String q : tries) {
+                    if (q.length() < 2) continue;
+                    url = search(q, n);
+                    if (url != null) break;
+                }
+            } catch (Throwable ignored) { }
+            if (url == null) { p.edit().putLong(key, System.currentTimeMillis()).apply(); return; }
+            synchronized (Logos.class) { LOADING.add(key); }
+            download(c, key, url);
+        } }).start();
+        return null;
+    }
+
+    /** Favicon of the most listened Portuguese station whose name matches, or null. */
+    static String search(String q, String want) throws Exception {
+        String u = "https://all.api.radio-browser.info/json/stations/search?countrycode=PT&hidebroken=true&order=clickcount&reverse=true&limit=10&name="
+            + java.net.URLEncoder.encode(q, "UTF-8");
+        HttpURLConnection con = (HttpURLConnection) new URL(u).openConnection();
+        con.setConnectTimeout(8000);
+        con.setReadTimeout(8000);
+        con.setRequestProperty("User-Agent", "RadioLogos/1.0");
+        InputStream in = con.getInputStream();
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        for (int r; (r = in.read(buf)) > 0; ) bo.write(buf, 0, r);
+        in.close();
+        con.disconnect();
+        org.json.JSONArray a = new org.json.JSONArray(bo.toString("UTF-8"));
+        String wc = consonants(want);
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.getJSONObject(i);
+            String fav = o.optString("favicon", "");
+            if (!fav.startsWith("http")) continue;
+            String rn = norm(o.optString("name", ""));
+            // the station name must really contain the RDS name (letters or consonants)
+            if (rn.contains(want) || (wc.length() >= 4 && consonants(rn).contains(wc))) return fav;
+        }
+        return null;
     }
 
     // ---- Logos chosen by the user: pictures in the "RadioLogos" folder of the radio ----

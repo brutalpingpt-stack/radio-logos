@@ -66,3 +66,9 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 
 ## Passat v15 e Touran v7
 - Logótipos da estação anterior/seguinte mais pequenos (75%).
+
+## Passat v16 e Touran v8
+- RDP África com logótipo e nome completo.
+- Nomes RDS cortados reconhecidos com mais tolerância (ex.: OBSERVAD).
+- Estações sem logótipo incluído: a app procura o logótipo na base aberta Radio Browser (rádios de Portugal)
+  na primeira vez que vê o nome, descarrega-o e guarda-o. Se não encontrar, volta a tentar 3 dias depois.

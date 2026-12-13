@@ -13,7 +13,7 @@ packageInfo:
   renameManifestPackage: pt.clovi.radiologos
 versionInfo:
   versionCode: 19298114
-  versionName: RadioLogos-15
+  versionName: RadioLogos-16
 resourcesAreCompressed: false
 sharedLibrary: false
 sparseResources: false

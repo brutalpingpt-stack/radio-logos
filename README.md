@@ -9,7 +9,7 @@
 | Plataforma do rádio | Última versão | Testado em |
 |---|---|---|
 | **Rockchip PX5 / RK3368** com a app de rádio `android.car.app.radio` (KaiGeLe) | [`Radio_Logos_Passat_v21.apk`](releases/passat/Radio_Logos_Passat_v21.apk) | VW Passat |
-| **MTK 8227L** com a plataforma `com.ts.MainUI` (rádio TS) | [`Radio_Logos_Touran_v13.apk`](releases/touran/Radio_Logos_Touran_v13.apk) | VW Touran |
+| **MTK 8227L** com a plataforma `com.ts.MainUI` (rádio TS) | [`Radio_Logos_Touran_v14.apk`](releases/touran/Radio_Logos_Touran_v14.apk) | VW Touran |
 
 Todas as versões anteriores estão em [`releases/`](releases/) e o que mudou em cada uma está no [histórico de versões](CHANGELOG.md).
 

@@ -93,3 +93,6 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - Capsão (106.4 FM) com logótipo, nome e frequência.
 - Touran: o toque na estação anterior/seguinte e o botão FREQ passam a sintonizar a frequência certa (o rádio sintoniza por passo, não por frequência).
 - Touran: a régua de sintonia no topo pode ser tocada ou arrastada para escolher a frequência.
+
+## Touran v14
+- Botão de desligar desenhado (o tipo de letra do rádio não tinha o símbolo e aparecia um quadrado).

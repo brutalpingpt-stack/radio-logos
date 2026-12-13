@@ -183,9 +183,9 @@ public class MainActivity extends Activity {
         addBtn(bar, "FREQ", new Runnable() { public void run() { enterFreq(); } });
         addBtn(bar, "AUTO", new Runnable() { public void run() { Radio.scan(); } });
         addBtn(bar, "EQ", new Runnable() { public void run() { Radio.eq(); } });
-        TextView off = addBtn(bar, "\u23FB", new Runnable() { public void run() { Radio.off(); finish(); } });
-        off.setTextColor(0xFFFF7A1A);
-        off.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+        View off = new PowerIcon(this);
+        off.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Radio.off(); finish(); } });
+        bar.addView(off, new LinearLayout.LayoutParams(0, -1, 1f));
         root.addView(bar, new LinearLayout.LayoutParams(-1, dp(56)));
 
         // small row on top: RDS options + auto-open switch
@@ -445,6 +445,23 @@ public class MainActivity extends Activity {
     }
 
     /** Small frequency scale with a red marker. */
+    /** Power symbol drawn by hand (the radio's font has no power character). */
+    class PowerIcon extends View {
+        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        PowerIcon(Context c) {
+            super(c);
+            p.setColor(0xFFFF7A1A);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeWidth(dp(2.5f));
+        }
+        @Override protected void onDraw(Canvas c) {
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, r = dp(11);
+            c.drawArc(new android.graphics.RectF(cx - r, cy - r, cx + r, cy + r), -60, 300, false, p);
+            c.drawLine(cx, cy - r - dp(2), cx, cy - dp(1), p);
+        }
+    }
+
     /** Frequency scale with a red marker; tap or drag it to tune, like the original ruler. */
     class Dial extends View {
         final Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG), num = new Paint(Paint.ANTI_ALIAS_FLAG), mark = new Paint(Paint.ANTI_ALIAS_FLAG), tip = new Paint(Paint.ANTI_ALIAS_FLAG);

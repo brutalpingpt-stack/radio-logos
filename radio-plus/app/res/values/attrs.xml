@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="btnNormal" format="reference" />
+    <attr name="btnPressed" format="reference" />
+    <attr name="isHorizontal" format="boolean" />
+    <attr name="selectedIndex" format="integer" />
+    <attr name="switchBackground" format="reference" />
+    <attr name="switchFrame" format="reference" />
+    <attr name="switchMask" format="reference" />
+</resources>

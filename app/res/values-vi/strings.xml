@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio Logos</string>
+    <string name="band_tv">BAN NHẠC</string>
+    <string name="illegal_frequency">Tần suất bạn nhập không chính xác</string>
+    <string name="radio_Mono">Đơn điệu</string>
+    <string name="radio_aps">APS</string>
+    <string name="radio_band">BAN NHẠC</string>
+    <string name="radio_cancel">Hủy bỏ</string>
+    <string name="radio_close">Đài phát thanh Đóng</string>
+    <string name="radio_databr">Dữ liệu phát sóng</string>
+    <string name="radio_loc">LỘC</string>
+    <string name="radio_local">nơi</string>
+    <string name="radio_ok">được</string>
+    <string name="radio_open">Đài phát thanh mở</string>
+    <string name="radio_remotely">Dx</string>
+    <string name="radio_st">ST</string>
+    <string name="radio_stereo">Âm thanh nổi</string>
+    <string name="save">TIẾT KIỆM</string>
+    <string name="search_tv">Tìm kiếm</string>
+</resources>

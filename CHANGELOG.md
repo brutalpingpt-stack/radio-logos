@@ -1,0 +1,36 @@
+# Histórico de versões
+
+Todas as versões foram feitas e testadas no carro a 13/12/2026.
+
+## Rádio Logos (`pt.clovi.radiologos`)
+
+App nova, instalada ao lado da Rádio+ e da rádio original. Só a v12 tem APK guardado em `releases/`; o código em `app/` e `src/` corresponde à v12.
+
+| Versão | O que mudou |
+|---|---|
+| v1 | Primeira versão: logótipos de Portugal incluídos (20) e de Espanha descarregados (27); tema escuro; logótipo nas memórias; abrir sozinha ao ligar o carro. |
+| v2 | Ecrã novo ao estilo VW: régua de sintonia pequena, `‹ frequência ›`, 6 quadrados com logótipos, linha vermelha. Tentativa de voltar à app depois do BAND. |
+| v3 | BAND corrigido: abre a rádio original por instantes, carrega BAND lá e volta. |
+| v4 | Margens vazias cortadas dos logótipos (ficam maiores); régua mais visível; texto menor para nomes compridos. |
+| v5 | BAND mais rápido (~0,4 s em vez de 1,7 s), sem animações. |
+| v6 | Logótipo da Rádio Maria; nomes compridos numa só linha. |
+| v7 | Fundo branco removido dos logótipos; textos pretos passados a branco; quadrados todos escuros; logótipos quadrados (Espanha) preenchem o quadrado. |
+| v8 | Pasta `RadioLogos` para logótipos próprios (com pedido de acesso aos ficheiros). Retirava o logótipo da Rádio Maria por engano — não usar. |
+| v9 | Logótipo da Rádio Maria reposto; widget para o ecrã inicial. |
+| v10 | Widget mais pequeno e redimensionável. |
+| v11 | Abrir ao ligar o carro mais fiável: pede "Sobrepor a outras aplicações", tenta durante 1 minuto e volta à frente se a original aparecer. |
+| v12 | Logótipo da estação a tocar ao lado da frequência, mesmo sem estar gravada. |
+
+## Rádio+ (`pt.clovi.radio`)
+
+Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de todas as versões em `releases/radio-plus/`; o código em `radio-plus/app/` corresponde à v7.
+
+| Versão | O que mudou |
+|---|---|
+| v1 | Cópia da app original com outro nome; mostra o nome RDS em cada memória. Só tem som se a original estiver aberta. |
+| v2 | Tentativa de ligar o som sozinha (fazendo-se passar pela original) — abria sempre a rádio original. Abandonada. |
+| v3 / v3b | Nomes completos (antes só ficavam 2 letras); editar o nome com toque longo; v3b com versão de Android mais recente para o Play Protect não bloquear. |
+| v4 | Tentativa de voltar sozinha à app — não funcionou. Abandonada. |
+| v5 | Base da v1 + nomes completos + edição; sem truques de som. |
+| v6 | Edição do nome com toque longo no botão RDS (a frequência grande não recebia o toque). |
+| v7 | Abre a original por instantes para ligar o som e volta sozinha. Primeira versão totalmente funcional. |

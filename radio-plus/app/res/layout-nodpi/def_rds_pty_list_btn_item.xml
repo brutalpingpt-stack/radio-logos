@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Button android:textSize="@dimen/def_rds_pty_btn_text_size" android:gravity="center" android:layout_gravity="left" android:layout_width="@dimen/def_rds_pty_btn_width" android:layout_height="@dimen/def_rds_pty_btn_height" android:text="ALEARM"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

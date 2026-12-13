@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio Logos</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">กลับไปดู</string>
+    <string name="app_name_backcar">รถกลับ</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">ทีวีดิจิตอล</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">ดีวีดี</string>
+    <string name="app_name_front_view">มุมมองด้านหน้า</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">มัลติมีเดีย</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">โทรทัศน์</string>
+    <string name="app_name_usb">USB</string>
+</resources>

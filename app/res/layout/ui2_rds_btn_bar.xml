@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rds_btn_bar" android:background="@drawable/ui2_rds_layout_bg" android:layout_width="wrap_content" android:layout_height="@dimen/rds_btns_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageButton android:id="@id/btn_af" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ui2_btn_af" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageButton android:id="@id/btn_ta" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ui2_btn_ta" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageButton android:id="@id/btn_pty" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ui2_btn_pty" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageButton android:id="@id/btn_pty_more" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ui2_btn_pty_more" android:scaleType="centerInside" android:layout_weight="1.0" />
+</LinearLayout>

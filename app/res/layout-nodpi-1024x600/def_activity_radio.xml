@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/layoutBg" android:background="@color/def_bg_color" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:id="@id/up_layout" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <android.car.app.radio.ImageNumberView android:id="@id/mainFreq" android:background="@drawable/def_middle_back_station" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="45.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        <FrameLayout android:id="@id/FrameLayout1" android:background="@drawable/def_middle_back_graduation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:layout_marginRight="-29.0dip" android:layout_toLeftOf="@id/mainFreq" android:layout_alignTop="@id/mainFreq" android:layout_centerVertical="true" />
+        <FrameLayout android:id="@id/FrameLayout3" android:background="@drawable/def_middle_back_graduation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-29.0dip" android:layout_marginTop="14.0dip" android:layout_toRightOf="@id/mainFreq" android:layout_alignTop="@id/mainFreq" />
+        <FrameLayout android:id="@id/FrameLayout2" android:background="@drawable/def_middle_back_fmam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-25.0dip" android:layout_toLeftOf="@id/mainFreq" android:layout_alignTop="@id/mainFreq">
+            <ImageView android:layout_gravity="center|left|top" android:id="@id/imgBandType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20.0px" android:layout_marginTop="15.0px" android:src="@drawable/def_fm_1" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/FrameLayout4" android:background="@drawable/def_middle_back_hz" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="20.0px" android:layout_marginBottom="15.0dip" android:layout_toRightOf="@id/mainFreq" android:layout_alignBottom="@id/mainFreq">
+            <ImageView android:layout_gravity="bottom|center|left" android:id="@id/imgBandUnit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="40.0px" android:layout_marginBottom="15.0px" android:src="@drawable/def_mhz" />
+        </FrameLayout>
+        <include android:id="@id/include2" android:layout_width="180.0dip" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:layout_marginRight="30.0dip" android:layout_above="@id/mainFreq" android:layout_alignParentRight="true" layout="@layout/def_flag_bar" />
+        <include android:id="@id/rds_flag_bar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:layout_toLeftOf="@id/mainFreq" android:layout_alignParentBottom="true" layout="@layout/def_rds_flag_bar" />
+        <include android:id="@id/rds_ps_bar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="40.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="40.0dip" android:layout_alignLeft="@id/mainFreq" android:layout_alignTop="@id/mainFreq" android:layout_alignRight="@id/mainFreq" layout="@layout/def_rds_ps_bar" />
+        <include android:id="@id/rds_pty_bar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="40.0dip" android:layout_marginRight="40.0dip" android:layout_alignLeft="@id/mainFreq" android:layout_alignTop="@id/rds_flag_bar" android:layout_alignRight="@id/mainFreq" android:layout_alignParentBottom="true" android:layout_centerInParent="true" layout="@layout/def_rds_pty_bar" />
+        <include android:id="@id/rds_pty_sel_bar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:layout_toRightOf="@id/mainFreq" android:layout_alignParentBottom="true" layout="@layout/def_rds_pty_sel_bar" />
+        <include android:id="@id/rds_btn_bar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true" layout="@layout/def_rds_btn_bar" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/bottom_layout" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:id="@id/stores" android:background="@drawable/def_middle_back_stored" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <include android:id="@id/subFreq1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/def_subfreq" />
+            <include android:id="@id/subFreq2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/def_subfreq" />
+            <include android:id="@id/subFreq3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/def_subfreq" />
+            <include android:id="@id/subFreq4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/def_subfreq" />
+            <include android:id="@id/subFreq5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/def_subfreq" />
+            <include android:id="@id/subFreq6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/def_subfreq" />
+        </LinearLayout>
+        <include android:id="@id/include1" android:layout_width="fill_parent" android:layout_height="wrap_content" layout="@layout/def_bottom_bar" />
+    </LinearLayout>
+</LinearLayout>

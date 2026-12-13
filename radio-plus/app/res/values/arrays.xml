@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="band_type">
+        <item>FM1</item>
+        <item>FM2</item>
+        <item>FM3</item>
+        <item>OIRT</item>
+        <item>AM1</item>
+        <item>AM2</item>
+        <item>AM3</item>
+    </string-array>
+    <integer-array name="default_freq">
+        <item>8750</item>
+        <item>9000</item>
+        <item>9800</item>
+        <item>10600</item>
+        <item>10800</item>
+        <item>8750</item>
+    </integer-array>
+    <integer-array name="default_kaiyue_freq">
+        <item>8750</item>
+        <item>9010</item>
+        <item>9810</item>
+        <item>10610</item>
+        <item>10800</item>
+        <item>8750</item>
+    </integer-array>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="horizontal" android:id="@id/buttons" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/bottom_bg" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_aps" android:background="@drawable/ui2_bottom_selector" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ui2_browse_btn_selector" />
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textSize="@dimen/freq_p_text_size" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/radio_aps" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_st" android:background="@drawable/ui2_bottom_selector" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textSize="@dimen/freq_p_text_size" android:textStyle="bold" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ST" />
+            <ImageView android:id="@id/st_btn" android:background="@drawable/ui2_lay_st" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_loc" android:background="@drawable/ui2_bottom_selector" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textSize="@dimen/freq_p_text_size" android:textStyle="bold" android:gravity="center_vertical" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOC" />
+            <ImageView android:textSize="@dimen/freq_p_text_size" android:background="@drawable/ui2_btn_loc" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_band" android:background="@drawable/ui2_bottom_selector" android:visibility="visible" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textSize="@dimen/freq_p_text_size" android:textStyle="bold" android:gravity="center_vertical" android:id="@id/imgBandType1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FM1" android:layout_toRightOf="@id/btn_prev" android:layout_alignTop="@id/btn_prev" android:layout_alignBottom="@id/btn_prev" android:layout_centerVertical="true" />
+            <TextView android:textSize="@dimen/freq_text_size" android:textColor="@drawable/ui2_band_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/radio_band" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_rds" android:background="@drawable/ui2_bottom_selector" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="@dimen/freq_text_size" android:textStyle="normal" android:textColor="@drawable/ui2_band_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RDS" />
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textSize="@dimen/freq_p_text_size" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/radio_databr" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">后視</string>
+    <string name="app_name_backcar">倒車</string>
+    <string name="app_name_bt">藍牙</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">數字電視</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">DVD</string>
+    <string name="app_name_front_view">前視</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">多媒體</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">電視</string>
+    <string name="app_name_usb">USB</string>
+    <string name="radio_aps">瀏覽</string>
+    <string name="radio_band">波段</string>
+    <string name="radio_cancel">取消</string>
+    <string name="radio_loc">近程</string>
+    <string name="radio_ok">確定</string>
+    <string name="radio_st">立體聲</string>
+    <string name="save">保存</string>
+</resources>

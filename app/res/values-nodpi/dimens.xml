@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="def_rds_pty_btn_height">40.0dip</dimen>
+    <dimen name="def_rds_pty_btn_text_size">11.0sp</dimen>
+    <dimen name="def_rds_pty_btn_width">86.0dip</dimen>
+    <dimen name="def_flag_shadow_size">2.0dip</dimen>
+    <dimen name="newui_flag_shadow_size">2.0dip</dimen>
+    <dimen name="ui2_flag_shadow_size">4.0px</dimen>
+</resources>

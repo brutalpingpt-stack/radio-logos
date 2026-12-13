@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">Arkadan Görünüm</string>
+    <string name="app_name_backcar">Geri Araba</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">Dijital TV</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">DVD</string>
+    <string name="app_name_front_view">Ön Görünüm</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">multimedya</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">TV</string>
+    <string name="app_name_usb">USB</string>
+    <string name="illegal_frequency">Girdiğiniz sıklık yanlış!</string>
+    <string name="radio_Mono">Mono</string>
+    <string name="radio_band">GRUP</string>
+    <string name="radio_cancel">İptal</string>
+    <string name="radio_close">Radyo Kapat</string>
+    <string name="radio_databr">Veri yayını</string>
+    <string name="radio_ok">tamam</string>
+    <string name="radio_open">Radyo Açık</string>
+    <string name="radio_stereo">Müzik seti</string>
+</resources>

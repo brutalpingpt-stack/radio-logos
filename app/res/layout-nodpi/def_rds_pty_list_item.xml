@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.car.ui.ShadowTextView android:textColor="@color/def_flag_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/rds_pty_list_item" android:layout_width="fill_parent" android:layout_height="30.0dip" android:text="ALEARM"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">عرض مرة أخرى</string>
+    <string name="app_name_backcar">عودة سيارة</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">التلفزيون الرقمي</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">دي في دي</string>
+    <string name="app_name_front_view">جبهة الشخصي</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">الوسائط المتعددة</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">تلفزيون</string>
+    <string name="app_name_usb">USB</string>
+    <string name="band_tv">باند</string>
+    <string name="illegal_frequency">التردد الذي أدخلته غير صحيح!</string>
+    <string name="radio_Mono">مونو</string>
+    <string name="radio_aps">وكالة الأنباء الجزائرية</string>
+    <string name="radio_band">باند</string>
+    <string name="radio_cancel">إلغاء</string>
+    <string name="radio_close">راديو إغلاق</string>
+    <string name="radio_databr">بث البيانات</string>
+    <string name="radio_loc">لوك</string>
+    <string name="radio_local">لوك</string>
+    <string name="radio_ok">حسنا</string>
+    <string name="radio_open">راديو مفتوح</string>
+    <string name="radio_remotely">بعد</string>
+    <string name="radio_st">ست</string>
+    <string name="radio_stereo">ستيريو</string>
+    <string name="search_tv">كما</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">后视</string>
+    <string name="app_name_backcar">倒车</string>
+    <string name="app_name_bt">蓝牙</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">数字电视</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">DVD</string>
+    <string name="app_name_front_view">前视</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">多媒体</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">电视</string>
+    <string name="app_name_usb">USB</string>
+    <string name="band_tv">波段</string>
+    <string name="illegal_frequency">您输入的频率不正确！</string>
+    <string name="radio_Mono">Mono</string>
+    <string name="radio_aps">浏览</string>
+    <string name="radio_band">波段</string>
+    <string name="radio_cancel">取消</string>
+    <string name="radio_close">收音关闭</string>
+    <string name="radio_databr">数据广播</string>
+    <string name="radio_loc">近程</string>
+    <string name="radio_local">Loc</string>
+    <string name="radio_ok">确定</string>
+    <string name="radio_open">收音打开</string>
+    <string name="radio_remotely">Dx</string>
+    <string name="radio_st">立体声</string>
+    <string name="radio_stereo">Stereo</string>
+    <string name="save">保存</string>
+    <string name="search_tv">搜索</string>
+</resources>

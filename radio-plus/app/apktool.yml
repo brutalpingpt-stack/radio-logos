@@ -1,0 +1,22 @@
+version: 2.10.0
+apkFileName: radio.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 19
+  targetSdkVersion: 25
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: pt.clovi.radio
+versionInfo:
+  versionCode: 19298007
+  versionName: KaiGeLe_2019-10-25-clovi7
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- resources.arsc
+- png

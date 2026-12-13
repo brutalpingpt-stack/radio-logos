@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bottom_bar_height">83.0px</dimen>
+    <dimen name="bottom_text_size">26.0sp</dimen>
+    <dimen name="def_rds_pty_btn_height">36.0dip</dimen>
+    <dimen name="def_rds_pty_btn_text_size">8.0sp</dimen>
+    <dimen name="def_rds_pty_btn_width">52.0dip</dimen>
+    <dimen name="flag_text_size">24.0sp</dimen>
+    <dimen name="float_ta_layout_width">160.0dip</dimen>
+    <dimen name="freq_p_text_size">12.0sp</dimen>
+    <dimen name="freq_text_size">16.0sp</dimen>
+    <dimen name="list_item_freq_text_size">28.0px</dimen>
+    <dimen name="list_item_index_text_size">22.0px</dimen>
+    <dimen name="main_freq_bg_ver_margin">6.0dip</dimen>
+    <dimen name="main_freq_layout_horizontal_magin">3.0dip</dimen>
+    <item type="dimen" name="main_freq_layout_weight">2.5</item>
+    <dimen name="main_freq_tv_height">100.0px</dimen>
+    <dimen name="main_freq_tv_horizontal_magin">20.0dip</dimen>
+    <dimen name="main_freq_tv_width">146.0px</dimen>
+    <item type="dimen" name="preset_freq_layout_weight">1.5</item>
+    <dimen name="rds_btns_height">46.0px</dimen>
+    <dimen name="rds_text_size">12.0sp</dimen>
+    <dimen name="sub_freq_index_padding_left">6.0dip</dimen>
+    <dimen name="top_seekbar_height">52.0dip</dimen>
+    <dimen name="top_seekbar_padding_left">38.0dip</dimen>
+    <dimen name="top_seekbar_padding_margin_top">-10.0px</dimen>
+    <dimen name="top_seekbar_padding_right">36.0dip</dimen>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.car.app.radio.SubFreqLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageButton android:id="@id/freqButton" android:background="@drawable/def_subfreq_btn" android:layout_width="fill_parent" android:layout_height="fill_parent" android:onClick="onClickView" />
+    <TextView android:textSize="16.0dip" android:textColor="@color/def_p_color" android:layout_gravity="center|left|top" android:id="@id/indexText" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0px" android:layout_marginTop="5.0px" android:text="@string/p2" />
+    <TextView android:textSize="16.0dip" android:textColor="@color/def_p_color" android:layout_gravity="center|right|top" android:id="@id/hzText" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0px" android:layout_marginRight="10.0px" android:text="@string/khz" />
+    <TextView android:textSize="25.0dip" android:textColor="@color/def_sub_freq_color" android:gravity="center" android:layout_gravity="center|top" android:id="@id/freqText" android:background="@color/nobg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="33.0px" />
+</android.car.app.radio.SubFreqLayout>

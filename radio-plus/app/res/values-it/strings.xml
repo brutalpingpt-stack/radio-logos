@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">Vista posteriore</string>
+    <string name="app_name_backcar">Car Indietro</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">DTV</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">DVD</string>
+    <string name="app_name_front_view">Punto di vista frontale</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">Multimedia</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">TV</string>
+    <string name="app_name_usb">USB</string>
+</resources>

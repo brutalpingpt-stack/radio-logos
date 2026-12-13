@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:background="@drawable/float_ta_bg" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="@dimen/float_ta_layout_width" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textColor="@android:color/primary_text_dark" android:gravity="center_horizontal" android:layout_gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/ta" android:layout_weight="1.0" />
+    <ImageView android:id="@id/float_btn_ta" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/float_btn_ta_selector" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/rds_ps_bar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <android.car.ui.ShadowTextView android:textColor="@color/def_flag_color" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/rds_ps_name" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="PS_NAME1" android:layout_weight="1.0" />
+</LinearLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio Logos</string>
+    <string name="band_tv">Kapela</string>
+    <string name="illegal_frequency">Zadaná frekvencia je nesprávna</string>
+    <string name="radio_Mono">mono</string>
+    <string name="radio_cancel">Zrušiť</string>
+    <string name="radio_close">Rádio Zatvoriť</string>
+    <string name="radio_databr">Vysielanie dát</string>
+    <string name="radio_local">Loc</string>
+    <string name="radio_ok">ok</string>
+    <string name="radio_open">Rádio otvorené</string>
+    <string name="radio_remotely">Dx</string>
+    <string name="radio_stereo">stereo</string>
+    <string name="save">Uložiť</string>
+    <string name="search_tv">Hľadať</string>
+</resources>

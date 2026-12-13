@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">بازگشت نمایش</string>
+    <string name="app_name_backcar">بازگشت اتومبیل</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">تلویزیون دیجیتال</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">دی وی دی</string>
+    <string name="app_name_front_view">نمای جلویی</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">چند رسانه ای</string>
+    <string name="app_name_sd">SD</string>
+    <string name="app_name_tv">تلویزیون</string>
+    <string name="app_name_usb">USB</string>
+</resources>

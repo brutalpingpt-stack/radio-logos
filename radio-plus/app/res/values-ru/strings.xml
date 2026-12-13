@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rádio+</string>
+    <string name="app_name_aux">AUX</string>
+    <string name="app_name_back_view">Вид сзади</string>
+    <string name="app_name_backcar">Вернуться автомобилей</string>
+    <string name="app_name_cdc">CDC</string>
+    <string name="app_name_cmmb">Цифровое телевидение</string>
+    <string name="app_name_dvbt">DVBT</string>
+    <string name="app_name_dvd">DVD</string>
+    <string name="app_name_front_view">Вид спереди</string>
+    <string name="app_name_ipod">IPOD</string>
+    <string name="app_name_media">мультимедиа</string>
+    <string name="app_name_sd">Южная Дакота</string>
+    <string name="app_name_tv">Телевизор</string>
+    <string name="app_name_usb">USB</string>
+    <string name="band_tv">группа</string>
+    <string name="illegal_frequency">Вы указали неверную частоту?</string>
+    <string name="radio_Mono">моно</string>
+    <string name="radio_cancel">отмена</string>
+    <string name="radio_close">Радио Закрыть</string>
+    <string name="radio_databr">Передача данных</string>
+    <string name="radio_local">локальное</string>
+    <string name="radio_ok">ок</string>
+    <string name="radio_open">Радио Открытое</string>
+    <string name="radio_remotely">Dx</string>
+    <string name="radio_stereo">стерео</string>
+    <string name="save">сохранить</string>
+    <string name="search_tv">поиск</string>
+</resources>

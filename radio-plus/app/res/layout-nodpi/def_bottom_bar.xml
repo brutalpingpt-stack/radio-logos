@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/buttons" android:background="@drawable/def_buttons_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:scaleType="fitEnd"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageButton android:id="@id/btn_band" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_band" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageView android:background="@drawable/def_btn_split" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageButton android:id="@id/btn_st" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_st" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageView android:background="@drawable/def_btn_split" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageButton android:id="@id/btn_loc" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_loc" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageView android:background="@drawable/def_btn_split" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageButton android:id="@id/btn_aps" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_aps" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageView android:background="@drawable/def_btn_split" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageButton android:id="@id/btn_prev" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_prev" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageView android:background="@drawable/def_btn_split" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageButton android:id="@id/btn_next" android:background="@color/nobg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_next" android:scaleType="centerInside" android:layout_weight="1.0" />
+    <ImageView android:id="@id/rds_btn_split" android:background="@drawable/def_btn_split" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageButton android:id="@id/btn_rds" android:background="@color/nobg" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/def_btn_rds" android:scaleType="centerInside" android:layout_weight="1.0" />
+</LinearLayout>

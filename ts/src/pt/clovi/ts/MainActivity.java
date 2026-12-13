@@ -32,10 +32,11 @@ public class MainActivity extends Activity {
 
     final Handler h = new Handler(Looper.getMainLooper());
     boolean resumed;
+    public static volatile boolean sVisible;
     long lastFull;
     String shownKey = "";
 
-    TextView tvFreq, tvName, tvBand;
+    TextView tvFreq, tvName, tvBand, stBtn, stInd, afChip, taChip, ptyChip, autoChip;
     ImageView nowLogo;
     Dial dial;
     final View[] cards = new View[6];
@@ -61,6 +62,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        sVisible = true;
         Radio.connect(this);
         if (Radio.ok()) Radio.radioSound();
         shownKey = "";
@@ -70,6 +72,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         resumed = false;
+        sVisible = false;
         h.removeCallbacks(tick);
         super.onPause();
     }
@@ -144,15 +147,115 @@ public class MainActivity extends Activity {
         line.setBackgroundColor(ACCENT);
         root.addView(line, new LinearLayout.LayoutParams(-1, dp(2)));
 
-        // bottom buttons
+        // bottom buttons, same functions as the original radio screen
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.addView(button("BAND", new Runnable() { public void run() { Radio.nextBand(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
-        bar.addView(button("FM / AM", new Runnable() { public void run() { if (Radio.isAm()) Radio.fm(); else Radio.am(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
-        bar.addView(button("PROCURAR", new Runnable() { public void run() { Radio.scan(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
-        bar.addView(button("NOME", new Runnable() { public void run() { editName(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
+        addBtn(bar, "VOL", new Runnable() { public void run() { Radio.volume(); } });
+        stBtn = addBtn(bar, "ST", new Runnable() { public void run() { Radio.stereo(); } });
+        addBtn(bar, "FM", new Runnable() { public void run() { Radio.fm(); } });
+        addBtn(bar, "AM", new Runnable() { public void run() { Radio.am(); } });
+        addBtn(bar, "BAND", new Runnable() { public void run() { Radio.nextBand(); } });
+        addBtn(bar, "FREQ", new Runnable() { public void run() { enterFreq(); } });
+        addBtn(bar, "AUTO", new Runnable() { public void run() { Radio.scan(); } });
+        addBtn(bar, "EQ", new Runnable() { public void run() { Radio.eq(); } });
+        TextView off = addBtn(bar, "\u23FB", new Runnable() { public void run() { Radio.off(); finish(); } });
+        off.setTextColor(0xFFFF7A1A);
+        off.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         root.addView(bar, new LinearLayout.LayoutParams(-1, dp(56)));
+
+        // small row on top: RDS options + auto-open switch
+        LinearLayout chips = new LinearLayout(this);
+        chips.setGravity(Gravity.CENTER_VERTICAL);
+        afChip = chip(chips, "AF", new Runnable() { public void run() { Radio.af(); } });
+        taChip = chip(chips, "TA", new Runnable() { public void run() { Radio.ta(); } });
+        ptyChip = chip(chips, "PTY", new Runnable() { public void run() { choosePty(); } });
+        stInd = text(13, GREY);
+        stInd.setText("ST");
+        chips.addView(stInd, new LinearLayout.LayoutParams(dp(50), -1));
+        chips.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        autoChip = chip(chips, "", new Runnable() { public void run() {
+            android.content.SharedPreferences p = getSharedPreferences("clovi_auto", 0);
+            p.edit().putBoolean("on", !p.getBoolean("on", true)).apply();
+            showChips();
+        } });
+        root.addView(chips, 0, new LinearLayout.LayoutParams(-1, dp(34)));
+        showChips();
         return root;
+    }
+
+    TextView addBtn(LinearLayout bar, String label, Runnable action) {
+        TextView t = (TextView) button(label, action);
+        bar.addView(t, new LinearLayout.LayoutParams(0, -1, 1f));
+        return t;
+    }
+
+    TextView chip(LinearLayout row, String label, final Runnable action) {
+        TextView t = text(13, Color.WHITE);
+        t.setText(label);
+        t.setPadding(dp(14), 0, dp(14), 0);
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { action.run(); h.postDelayed(new Runnable() { public void run() { shownKey = ""; refresh(); } }, 400); } });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(26));
+        lp.rightMargin = dp(8);
+        row.addView(t, lp);
+        return t;
+    }
+
+    void paintChip(TextView t, boolean on, boolean visible) {
+        t.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
+        GradientDrawable g = new GradientDrawable();
+        g.setCornerRadius(dp(4));
+        g.setColor(on ? ACCENT : CARD);
+        g.setStroke(dp(1), on ? ACCENT : CARD_LINE);
+        t.setBackgroundDrawable(g);
+        t.setTextColor(on ? Color.WHITE : GREY);
+    }
+
+    void showChips() {
+        int f = Radio.ok() ? Radio.flags() : 0;
+        boolean rds = Radio.ok() && Radio.rdsOn();
+        paintChip(afChip, (f & 32) != 0, rds);
+        paintChip(taChip, (f & 64) != 0, rds);
+        paintChip(ptyChip, false, rds);
+        stInd.setTextColor((f & 1) != 0 ? Color.WHITE : 0xFF4B5060);
+        stBtn.setTextColor((f & 2) != 0 ? Color.WHITE : GREY);
+        stBtn.setText((f & 2) != 0 ? "ST" : "MONO");
+        boolean on = getSharedPreferences("clovi_auto", 0).getBoolean("on", true);
+        autoChip.setText(on ? "ABRIR AO LIGAR \u2713" : "ABRIR AO LIGAR \u2717");
+        paintChip(autoChip, on, true);
+    }
+
+    void enterFreq() {
+        if (!Radio.ok()) return;
+        final boolean am = Radio.isAm();
+        final EditText et = new EditText(this);
+        et.setSingleLine(true);
+        et.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        et.setHint(am ? "ex.: 1035" : "ex.: 104.6");
+        new AlertDialog.Builder(this)
+            .setTitle(am ? "Frequência (kHz)" : "Frequência (MHz)")
+            .setView(et)
+            .setPositiveButton("Sintonizar", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    try {
+                        double v = Double.parseDouble(et.getText().toString().replace(',', '.'));
+                        int raw = am ? (int) Math.round(v) : (int) Math.round(v * 100);
+                        if (am ? (raw >= 500 && raw <= 1800) : (raw >= 6400 && raw <= 10800)) Radio.tuneTo(raw);
+                    } catch (Throwable ignored) { }
+                    h.postDelayed(new Runnable() { public void run() { refresh(); } }, 500);
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    void choosePty() {
+        if (!Radio.ok()) return;
+        String[] items = new String[30];
+        for (int i = 0; i < 30; i++) items[i] = Radio.ptyName(i);
+        new AlertDialog.Builder(this)
+            .setTitle("Tipo de programa (PTY)")
+            .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { Radio.pty(w); } })
+            .show();
     }
 
     View arrow(String s, final boolean up) {
@@ -214,6 +317,8 @@ public class MainActivity extends Activity {
             key.append('|').append(pf[i]).append(pn[i]);
         }
         if (cur != null && ps != null) Names.learn(cur, ps);
+        key.append('|').append(Radio.flags());
+        showChips();
         if (key.toString().equals(shownKey)) return;
         shownKey = key.toString();
 

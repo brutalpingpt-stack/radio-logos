@@ -14,6 +14,7 @@ import com.ts.main.common.ITsRadioCommon;
  */
 public class Radio {
     public static ITsRadioCommon r;
+    public static IBinder common;
     static boolean sBinding;
     public static Runnable sOnConnected;
 
@@ -26,6 +27,7 @@ public class Radio {
             c.getApplicationContext().bindService(i, new ServiceConnection() {
                 public void onServiceConnected(ComponentName n, IBinder b) {
                     sBinding = false;
+                    common = b;
                     try {
                         Parcel d = Parcel.obtain(), rep = Parcel.obtain();
                         d.writeInterfaceToken("com.ts.main.common.ITsCommon");
@@ -45,6 +47,19 @@ public class Radio {
     }
 
     public static boolean ok() { return r != null; }
+
+    /** Source the head unit is playing (1 = radio), or -1 if unknown. */
+    public static int workMode() {
+        if (common == null) return -1;
+        Parcel d = Parcel.obtain(), rep = Parcel.obtain();
+        try {
+            d.writeInterfaceToken("com.ts.main.common.ITsCommon");
+            common.transact(10, d, rep, 0);
+            rep.readException();
+            return rep.readInt();
+        } catch (Throwable t) { return -1; }
+        finally { d.recycle(); rep.recycle(); }
+    }
 
     public static int disp(int i) { try { return r.Radio_GetDisp(i); } catch (Throwable t) { return -1; } }
 
@@ -93,6 +108,21 @@ public class Radio {
     public static void scan() { try { r.Radio_TuneAms(); } catch (Throwable ignored) { } }
     public static void fm() { try { r.Radio_TuneBandFm(); } catch (Throwable ignored) { } }
     public static void am() { try { r.Radio_TuneBandAm(); } catch (Throwable ignored) { } }
+
+    public static int flags() { try { return r.Radio_GetDispFlag(); } catch (Throwable t) { return 0; } }  // 1 ST, 2 ST on, 16 EON, 32 AF, 64 TA, 128 TP
+    public static boolean rdsOn() { try { return r.FtSet_GetRDSen() != 0 && band() < 3; } catch (Throwable t) { return band() < 3; } }
+    public static void volume() { try { r.Radio_VolWinShow(); } catch (Throwable ignored) { } }
+    public static void stereo() { try { r.Radio_TuneStset(); } catch (Throwable ignored) { } }
+    public static void eq() { try { r.Radio_TurnToEq(); } catch (Throwable ignored) { } }
+    public static void af() { try { r.Radio_RdsAf(); } catch (Throwable ignored) { } }
+    public static void ta() { try { r.Radio_RdsTa(); } catch (Throwable ignored) { } }
+    public static void pty(int i) { try { r.Radio_RdsPty(i); } catch (Throwable ignored) { } }
+    public static String ptyName(int i) {
+        if (i == 0) return "SEM PTY";
+        try { String s = Names.clean(r.Radio_GetPtyStr(i)); return s.length() > 0 ? s : String.valueOf(i); } catch (Throwable t) { return String.valueOf(i); }
+    }
+    public static void tuneTo(int raw) { try { r.Radio_TuneFset(raw); } catch (Throwable ignored) { } }
+    public static void off() { try { r.Evc_evol_workmode_set(0); } catch (Throwable ignored) { } }
 
     /** Best name for a frequency: typed by the user, else RDS. */
     public static String nameFor(String freq, String rds) {

@@ -42,3 +42,8 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - ‹ › procuram estação; toque longo nas setas = passo a passo.
 - BAND, FM/AM, PROCURAR (auto-memorizar) e NOME (dar nome à frequência atual).
 - Widget com logótipo, frequência e setas.
+
+## Rádio Logos TS v2 (rádio 8227L)
+- Abre sozinha ao ligar o carro quando a fonte é o rádio (botão "ABRIR AO LIGAR" para desligar).
+- Botões da app original: VOL, ST/MONO, FM, AM, BAND, FREQ (escrever a frequência), AUTO, EQ e desligar.
+- Opções RDS em cima: AF, TA e PTY, com indicador de estéreo.

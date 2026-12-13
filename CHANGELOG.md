@@ -51,3 +51,6 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 ## Rádio Logos TS v3
 - O ecrã acompanha logo a mudança de estação (setas, memórias, FREQ), sem ter de sair e entrar.
 - Não usa o nome RDS da estação anterior logo a seguir a mudar de frequência.
+
+## Rádio Logos TS v4
+- Reconhece nomes RDS encurtados sem vogais (COMRCIAL, OBSRVDOR...) e mostra o logótipo.

@@ -118,8 +118,20 @@ public class Logos {
             boolean ok = r[0].equals("=") ? n.equals(r[1]) : r[0].equals("^") ? n.startsWith(r[1]) : n.contains(r[1]);
             if (ok) return r[2];
         }
+        // RDS names are cut to 8 letters, usually by dropping vowels (COMRCIAL, OBSRVDOR):
+        // compare the names without vowels.
+        String c = consonants(n);
+        if (c.length() >= 4) {
+            for (String[] r : RULES) {
+                if (r[0].equals("=") || r[0].equals("^")) continue;
+                String rc = consonants(r[1]);
+                if (rc.length() >= 4 && c.contains(rc)) return r[2];
+            }
+        }
         return null;
     }
+
+    static String consonants(String n) { return n.replaceAll("[aeiouy]", ""); }
 
     /** Logo for a station name, or null. May start a download and refresh the screen later. */
     public static Bitmap forName(String name) {

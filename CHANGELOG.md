@@ -80,3 +80,7 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 
 ## Passat v18 e Touran v10
 - Rádio Lezíria (89.1 FM) com logótipo, nome completo e na lista de frequências.
+
+## Passat v19 e Touran v11
+- RDS Rádio (87.6 FM) com logótipo (site oficial, descarregado no rádio) e nome completo.
+- Procura automática mais rigorosa: o nome encontrado tem de ser a mesma estação (ex.: "RDS" já não apanha "RDS Relax").

@@ -8,8 +8,8 @@
 
 | Plataforma do rádio | Última versão | Testado em |
 |---|---|---|
-| **Rockchip PX5 / RK3368** com a app de rádio `android.car.app.radio` (KaiGeLe) | [`Radio_Logos_Passat_v18.apk`](releases/passat/Radio_Logos_Passat_v18.apk) | VW Passat |
-| **MTK 8227L** com a plataforma `com.ts.MainUI` (rádio TS) | [`Radio_Logos_Touran_v10.apk`](releases/touran/Radio_Logos_Touran_v10.apk) | VW Touran |
+| **Rockchip PX5 / RK3368** com a app de rádio `android.car.app.radio` (KaiGeLe) | [`Radio_Logos_Passat_v19.apk`](releases/passat/Radio_Logos_Passat_v19.apk) | VW Passat |
+| **MTK 8227L** com a plataforma `com.ts.MainUI` (rádio TS) | [`Radio_Logos_Touran_v11.apk`](releases/touran/Radio_Logos_Touran_v11.apk) | VW Touran |
 
 Todas as versões anteriores estão em [`releases/`](releases/) e o que mudou em cada uma está no [histórico de versões](CHANGELOG.md).
 
@@ -39,7 +39,7 @@ Outros rádios (PX6, PX30, UIS7862/"FYT", T3L, etc.) **não são compatíveis**:
 - **Lista de frequências de Lisboa/Setúbal**: quando a estação não manda nome RDS, o nome vem da frequência.
 - **Logótipos**:
   - Portugal incluídos na app (Antena 1/2/3, RFM, Comercial, M80, Cidade, Renascença, Mega Hits, TSF, Smooth, Observador, Oxigénio, Batida, Nove3Cinco, Amália, NoAr, Rádio Quinta do Conde, Cascais, RDP África, Rádio Lezíria, Super FM…);
-  - CM Rádio, Sesimbra FM, Radar, Rádio Maria e rádios de Espanha (SER, COPE, Onda Cero, RNE, Los 40, Cadena 100, Europa FM, Rock FM, Kiss FM…) descarregados uma vez;
+  - CM Rádio, RDS Rádio, Sesimbra FM, Radar, Rádio Maria e rádios de Espanha (SER, COPE, Onda Cero, RNE, Los 40, Cadena 100, Europa FM, Rock FM, Kiss FM…) descarregados uma vez;
   - qualquer outra estação: a app procura o logótipo sozinha (Radio Browser e TuneIn) quando a vê pela primeira vez;
   - logótipos próprios: pôr uma imagem na pasta **`RadioLogos`** da memória do rádio com o nome da estação (ex.: `Rádio Lezíria.png`).
 - **Nomes à mão**: toque longo na frequência para dar ou mudar o nome.

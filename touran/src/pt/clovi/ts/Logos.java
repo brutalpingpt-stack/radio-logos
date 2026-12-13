@@ -32,7 +32,7 @@ public class Logos {
         {"~", "noar", "pt_noar"}, {"=", "rqc", "pt_quintadoconde"}, {"~", "quintadoconde", "pt_quintadoconde"},
         {"~", "cascais", "pt_cascais"}, {"~", "1054", "pt_cascais"},
         {"~", "afric", "pt_rdpafrica"}, {"~", "cmradio", "pt_cmradio"}, {"~", "correio", "pt_cmradio"}, {"=", "cmr", "pt_cmradio"},
-        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
+        {"~", "sesimbra", "pt_sesimbra"}, {"~", "leziria", "pt_leziria"}, {"=", "rds", "pt_rds"}, {"^", "rdsradio", "pt_rds"}, {"=", "radiords", "pt_rds"}, {"^", "radar", "pt_radar"}, {"~", "maria", "pt_radiomaria"}, {"=", "rm", "pt_radiomaria"},
 
         // Espanha
         {"~", "los40classic", "es_los40classic"}, {"~", "los40", "es_los40"}, {"~", "40principales", "es_los40"},
@@ -55,6 +55,7 @@ public class Logos {
         // TuneIn station logos (large version)
         URLS.put("pt_cmradio", "https://cdn-profiles.tunein.com/s335608/images/logog.jpg");
         URLS.put("pt_sesimbra", "https://cdn-radiotime-logos.tunein.com/s107328g.png");
+        URLS.put("pt_rds", "https://rds.pt/wp-content/uploads/2026/02/logo-rds-white_2.png");
         URLS.put("pt_radar", "https://cdn-profiles.tunein.com/s84192/images/logog.png");
         String fb = "https://graph.facebook.com/";
         String sz = "/picture?width=200&height=200";
@@ -143,7 +144,7 @@ public class Logos {
             {"pt_rfm", "RFM"}, {"pt_comercial", "Comercial"}, {"pt_m80", "M80"}, {"pt_cidade", "Cidade FM"},
             {"pt_renascenca", "Renascença"}, {"pt_megahits", "Mega Hits"}, {"pt_tsf", "TSF"}, {"pt_smooth", "Smooth FM"},
             {"pt_observador", "Observador"}, {"pt_oxigenio", "Oxigénio"}, {"pt_batida", "Batida FM"},
-            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_radiomaria", "Rádio Maria"}};
+            {"pt_amalia", "Amália"}, {"pt_rdpafrica", "RDP África"}, {"pt_cmradio", "CM Rádio"}, {"pt_sesimbra", "Sesimbra FM"}, {"pt_radar", "Radar"}, {"pt_leziria", "Rádio Lezíria"}, {"pt_rds", "RDS Rádio"}, {"pt_radiomaria", "Rádio Maria"}};
         for (String[] e : f) FULL.put(e[0], e[1]);
     }
 
@@ -207,6 +208,17 @@ public class Logos {
         return null;
     }
 
+    /** True when a database name is the same station as the RDS name (ignoring "radio", "fm" and numbers). */
+    static String bare(String n) { return n.replace("radio", "").replace("fm", "").replaceAll("[0-9]", ""); }
+    static boolean same(String found, String want) {
+        String f = bare(found), w = bare(want);
+        if (w.length() < 2 || f.length() == 0) return false;
+        if (f.equals(w)) return true;
+        if (w.length() >= 5 && (f.startsWith(w) || w.startsWith(f) && f.length() >= 5)) return true;
+        String fc = consonants(f), wc = consonants(w);
+        return wc.length() >= 4 && fc.equals(wc);
+    }
+
     /** Logo from TuneIn's station search, only when the station name really contains the RDS name. */
     static String tunein(String q, String want) throws Exception {
         String u = "http://opml.radiotime.com/Search.ashx?render=json&types=station&query=" + java.net.URLEncoder.encode(q, "UTF-8");
@@ -229,7 +241,7 @@ public class Logos {
             String img = o.optString("image", "");
             if (!img.startsWith("http")) continue;
             String rn = norm(o.optString("text", ""));
-            if (rn.contains(want) || (wc.length() >= 4 && consonants(rn).contains(wc))) {
+            if (same(rn, want)) {
                 // bigger picture: ".../logoq.png" -> ".../logog.png", ".../s123q.png" -> ".../s123g.png"
                 return img.replace("/logoq.", "/logog.").replaceAll("q\\.(png|jpg)", "g.$1");
             }
@@ -259,7 +271,7 @@ public class Logos {
             if (!fav.startsWith("http") || fav.contains("ui-avatars") || fav.contains("fbcdn")) continue;
             String rn = norm(o.optString("name", ""));
             // the station name must really contain the RDS name (letters or consonants)
-            if (rn.contains(want) || (wc.length() >= 4 && consonants(rn).contains(wc))) return fav;
+            if (same(rn, want)) return fav;
         }
         return null;
     }

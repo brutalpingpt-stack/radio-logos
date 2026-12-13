@@ -63,3 +63,6 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - Estilo VW: em vez das setas aparece o logótipo (ou nome) da estação anterior e da seguinte.
   Toque = vai para essa estação; toque longo = procura como antes.
 - As estações vizinhas vêm da lista de Lisboa/Setúbal, dos nomes RDS já vistos e dos nomes escritos à mão.
+
+## Passat v15 e Touran v7
+- Logótipos da estação anterior/seguinte mais pequenos (75%).

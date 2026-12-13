@@ -49,7 +49,7 @@ public class NbView extends LinearLayout {
         label.setSingleLine(true);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         addView(arrow, new LayoutParams(-1, -2));
-        addView(logo, new LayoutParams(dp(86), dp(54)));
+        addView(logo, new LayoutParams(dp(64), dp(40)));
         addView(label, new LayoutParams(-1, -2));
         setOnClickListener(new OnClickListener() {
             public void onClick(View v) { if (target > 0) tuner.tune(target); else seek.run(); }

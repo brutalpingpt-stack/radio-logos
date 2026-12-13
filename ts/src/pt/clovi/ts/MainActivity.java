@@ -77,14 +77,36 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
+    int lastFreq = -2, lastMem = -2, lastBand = -2;
+    String lastPs = "";
+    long freqChangedAt;
+
+    /** Light check 3x a second: only redraw when something actually changed. */
     final Runnable tick = new Runnable() {
         public void run() {
+            h.removeCallbacks(this);
             if (!resumed) return;
-            long now = System.currentTimeMillis();
-            if (Radio.ok() && (Radio.changed() || now - lastFull > 3000)) { lastFull = now; refresh(); }
-            h.postDelayed(this, 500);
+            if (Radio.ok()) {
+                long now = System.currentTimeMillis();
+                int f = Radio.disp(1), m = Radio.disp(3), b = Radio.disp(2);
+                String ps = Radio.ps();
+                if (ps == null) ps = "";
+                if (f != lastFreq || m != lastMem || b != lastBand || !ps.equals(lastPs) || now - lastFull > 2000) {
+                    if (f != lastFreq) freqChangedAt = now;
+                    lastFreq = f; lastMem = m; lastBand = b; lastPs = ps;
+                    lastFull = now;
+                    refresh();
+                }
+            }
+            h.postDelayed(this, 300);
         }
     };
+
+    /** After a touch, look again quickly a few times so the screen follows at once. */
+    void burst() {
+        final long[] at = {120, 350, 700, 1200, 2000};
+        for (long d : at) h.postDelayed(new Runnable() { public void run() { lastFull = 0; tick.run(); } }, d);
+    }
 
     // ---------- screen ----------
 
@@ -193,7 +215,7 @@ public class MainActivity extends Activity {
         TextView t = text(13, Color.WHITE);
         t.setText(label);
         t.setPadding(dp(14), 0, dp(14), 0);
-        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { action.run(); h.postDelayed(new Runnable() { public void run() { shownKey = ""; refresh(); } }, 400); } });
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { action.run(); shownKey = ""; burst(); } });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(26));
         lp.rightMargin = dp(8);
         row.addView(t, lp);
@@ -241,7 +263,7 @@ public class MainActivity extends Activity {
                         int raw = am ? (int) Math.round(v) : (int) Math.round(v * 100);
                         if (am ? (raw >= 500 && raw <= 1800) : (raw >= 6400 && raw <= 10800)) Radio.tuneTo(raw);
                     } catch (Throwable ignored) { }
-                    h.postDelayed(new Runnable() { public void run() { refresh(); } }, 500);
+                    burst();
                 }
             })
             .setNegativeButton("Cancelar", null)
@@ -262,15 +284,15 @@ public class MainActivity extends Activity {
         TextView t = text(60, Color.WHITE);
         t.setText(s);
         t.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Radio.seek(up); } });
-        t.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { Radio.step(up); return true; } });
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Radio.seek(up); burst(); } });
+        t.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { Radio.step(up); burst(); return true; } });
         return t;
     }
 
     View button(String label, final Runnable action) {
         TextView t = text(17, Color.WHITE);
         t.setText(label);
-        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { action.run(); h.postDelayed(new Runnable() { public void run() { refresh(); } }, 400); } });
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { action.run(); burst(); } });
         return t;
     }
 
@@ -296,8 +318,8 @@ public class MainActivity extends Activity {
         lp.topMargin = dp(5);
         box.addView(label, lp);
         cards[i] = card; logos[i] = logo; cardText[i] = ct; labels[i] = label; lines[i] = line;
-        box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Radio.preset(i); h.postDelayed(new Runnable() { public void run() { refresh(); } }, 300); } });
-        box.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { Radio.save(i); h.postDelayed(new Runnable() { public void run() { shownKey = ""; refresh(); } }, 500); return true; } });
+        box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Radio.preset(i); burst(); } });
+        box.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { Radio.save(i); shownKey = ""; burst(); return true; } });
         return box;
     }
 
@@ -316,7 +338,10 @@ public class MainActivity extends Activity {
             pn[i] = Radio.nameFor(pf[i], Radio.presetName(i));
             key.append('|').append(pf[i]).append(pn[i]);
         }
-        if (cur != null && ps != null) Names.learn(cur, ps);
+        // right after a change the radio may still report the previous station's RDS name
+        long since = System.currentTimeMillis() - freqChangedAt;
+        if (since < 1500) ps = null;
+        if (cur != null && ps != null && since > 3000) Names.learn(cur, ps);
         key.append('|').append(Radio.flags());
         showChips();
         if (key.toString().equals(shownKey)) return;

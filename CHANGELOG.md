@@ -47,3 +47,7 @@ Primeira abordagem: a app de rádio original com nomes nas memórias. APKs de to
 - Abre sozinha ao ligar o carro quando a fonte é o rádio (botão "ABRIR AO LIGAR" para desligar).
 - Botões da app original: VOL, ST/MONO, FM, AM, BAND, FREQ (escrever a frequência), AUTO, EQ e desligar.
 - Opções RDS em cima: AF, TA e PTY, com indicador de estéreo.
+
+## Rádio Logos TS v3
+- O ecrã acompanha logo a mudança de estação (setas, memórias, FREQ), sem ter de sair e entrar.
+- Não usa o nome RDS da estação anterior logo a seguir a mudar de frequência.
